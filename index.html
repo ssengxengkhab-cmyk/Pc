@@ -129,13 +129,6 @@ button.danger{background:rgba(251,113,133,.14);border-color:var(--danger);color:
 <label for="customerName">ชื่อ-นามสกุล หรือชื่อเล่น <span class="req">*</span></label>
 <input id="customerName" type="text" maxlength="60" placeholder="กรอกชื่อของคุณ" autocomplete="off">
 <div class="grid">
-<div><label for="level">ระดับ <span class="req">*</span></label><select id="level"><option value="ปวช.">ปวช.</option><option value="ปวส.">ปวส.</option></select></div>
-<div><label for="year">ชั้นปีที่ <span class="req">*</span></label><select id="year"></select></div>
-</div>
-<label for="dept">แผนกวิชา <span class="req">*</span></label>
-<input id="dept" type="text" list="deptList" maxlength="60" placeholder="เลือกหรือพิมพ์ชื่อแผนก เช่น เทคโนโลยีสารสนเทศ" autocomplete="off">
-<datalist id="deptList"><option value="เทคโนโลยีสารสนเทศ"><option value="เทคนิคคอมพิวเตอร์"><option value="คอมพิวเตอร์ธุรกิจ"><option value="ธุรกิจดิจิทัล"><option value="ช่างยนต์"><option value="ช่างกลโรงงาน"><option value="ช่างเชื่อมโลหะ"><option value="ช่างไฟฟ้ากำลัง"><option value="ช่างอิเล็กทรอนิกส์"><option value="เมคคาทรอนิกส์"><option value="ช่างก่อสร้าง"><option value="ช่างสำรวจ"><option value="ช่างซ่อมบำรุง"><option value="การบัญชี"><option value="การตลาด"><option value="การเลขานุการ"><option value="การโรงแรม"><option value="อาหารและโภชนาการ"><option value="แฟชั่นและสิ่งทอ"><option value="ออกแบบ"></datalist>
-<div class="grid">
 <div><label for="deviceType">ประเภทสินค้า</label><select id="deviceType"><option value="desktop">คอมพิวเตอร์ตั้งโต๊ะ (ประกอบเอง)</option><option value="laptop">โน้ตบุ๊ก</option></select></div>
 <div><label for="budget">งบประมาณ (บาท)</label><input id="budget" type="number" min="1000" step="500" value="25000"></div>
 <div><label for="purpose">วัตถุประสงค์</label><select id="purpose"><option value="gaming">เล่นเกม</option><option value="work">ทำงานทั่วไปและเรียน</option><option value="programming">เขียนโปรแกรม</option><option value="video">ตัดต่อวิดีโอและสร้างคอนเทนต์</option><option value="graphic3d">งานกราฟิกและ 3D</option><option value="general">ใช้งานทั่วไป</option></select></div>
@@ -533,7 +526,7 @@ function reasonsOf(b,f,left){
   return r;
 }
 const condTx={new:'มือหนึ่ง',used:'มือสอง',either:'ให้ระบบเลือกตามความคุ้มค่า'};
-const sumHead=(f,dev)=>'<div class="panel"><h2>สรุปคำขอ</h2><p>คุณ'+esc(f.name||'ลูกค้า')+'</p><div class="chips-sum"><span class="chip">🎓 '+esc(f.lv)+' ปีที่ '+esc(f.yr)+'</span><span class="chip">🏫 '+esc(f.dept)+'</span><span class="chip">💰 งบ '+baht(f.budget)+'</span><span class="chip">'+dev+'</span><span class="chip">🎯 '+esc(PUR[f.pur][0])+'</span>'+(dev.indexOf('ตั้งโต๊ะ')>=0?'<span class="chip">🏷️ '+esc(condTx[f.cond])+'</span>':'')+'</div></div>';
+const sumHead=(f,dev)=>'<div class="panel"><h2>สรุปคำขอ</h2><p>คุณ'+esc(f.name||'ลูกค้า')+'</p><div class="chips-sum"><span class="chip">💰 งบ '+baht(f.budget)+'</span><span class="chip">'+dev+'</span><span class="chip">🎯 '+esc(PUR[f.pur][0])+'</span>'+(dev.indexOf('ตั้งโต๊ะ')>=0?'<span class="chip">🏷️ '+esc(condTx[f.cond])+'</span>':'')+'</div></div>';
 function recDesktop(f){LOW=false;CUR=null;let h=recDesktopCore(f);if(!CUR){LOW=true;h=recDesktopCore(f);LOW=false}return h}
 function recDesktopCore(f){
   const conds=f.cond==='either'?['new','used']:[f.cond],R={};
@@ -585,11 +578,11 @@ $('themeButton').addEventListener('click',()=>document.body.classList.toggle('li
 let LASTCLICK=0;
 $('recommendButton').addEventListener('click',()=>{
   if(Date.now()-LASTCLICK<1500)return;LASTCLICK=Date.now();
-  const budget=Number($('budget').value),nm=$('customerName').value.trim().slice(0,60),dp=$('dept').value.trim().slice(0,60);
-  if(!nm||!dp){$('formMsg').textContent='กรุณากรอกชื่อและแผนกวิชาให้ครบ';(nm?$('dept'):$('customerName')).focus();return}
+  const budget=Number($('budget').value),nm=$('customerName').value.trim().slice(0,60); 
+  if(!nm){$('formMsg').textContent='กรุณากรอกชื่อให้ครบ';$('customerName').focus();return}
   if(!(budget>=1000)){$('formMsg').textContent='กรุณากรอกงบประมาณอย่างน้อย 1,000 บาท';return}
   $('formMsg').textContent='';
-  const f={name:nm,lv:$('level').value,yr:Number($('year').value)||1,dept:dp,device:$('deviceType').value,budget,pur:$('purpose').value,cond:'new'};
+  const f={name:nm,device:$('deviceType').value,budget,pur:$('purpose').value,cond:'new'};
   CUR=null;NBPICK=null;
   const html=f.device==='laptop'?recNB(f):recDesktop(f);
   $('result').innerHTML=html;
@@ -611,13 +604,12 @@ $('result').addEventListener('change',e=>{const k=e.target.dataset.k;if(k&&CUR){
 
 /* ===== ส่งผลให้ผู้ดูแล (ส่งขึ้นฐานข้อมูล ลูกค้าไม่เห็นข้อมูลนี้) ===== */
 let SEND_T=null;
-function fillYears(){const n=$('level').value==='ปวช.'?3:2,cur=Number($('year').value);$('year').innerHTML=Array.from({length:n},(_,i)=>'<option value="'+(i+1)+'">ปีที่ '+(i+1)+'</option>').join('');if(cur&&cur<=n)$('year').value=String(cur)}
-function mkRecord(f,items,total,cool){return{rid:Date.now().toString(36)+Math.random().toString(36).slice(2,7),name:f.name,lv:f.lv,yr:f.yr,dept:f.dept,device:f.device,budget:f.budget,pur:f.pur,cond:f.cond,total,items,cool:cool||'',rev:0}}
+function mkRecord(f,items,total,cool){return{rid:Date.now().toString(36)+Math.random().toString(36).slice(2,7),name:f.name,device:f.device,budget:f.budget,pur:f.pur,cond:f.cond,total,items,cool:cool||'',rev:0}}
 const itemsOf=parts=>KEYS.filter(k=>parts[k]).map(k=>({l:CAT[k],n:parts[k].name,p:parts[k].price,u:parts[k].cond==='u'?1:0}));
 function send(r){try{if(window.PCB_SEND)window.PCB_SEND(r).catch(()=>{})}catch(e){}}
 /* กันกดรัว: รอ 5 วินาทีหลังกดครั้งสุดท้ายค่อยส่งหนึ่งครั้ง และถ้าข้อมูลเหมือนเดิมภายใน 5 นาทีจะไม่ส่งซ้ำ */
 let Q=null,LAST={sig:'',rid:'',rev:0,t:0,sent:false,mode:''};
-const sigOf=f=>[f.name,f.lv,f.yr,f.dept,f.device,f.budget,f.pur,f.cond].join('|');
+const sigOf=f=>[f.name,f.device,f.budget,f.pur,f.cond].join('|');
 function queueSend(mk){clearTimeout(Q);Q=setTimeout(()=>{Q=null;const r=mk();if(r){LAST.sent=true;send(r)}},5000)}
 function curRecord(){if(!CUR||!CUR.parts||!CUR.rid)return null;const r=mkRecord(CUR.f,itemsOf(CUR.parts),sumP(CUR.parts),coolAdvice(CUR.parts).title);r.rid=CUR.rid;r.rev=LAST.sent?(CUR.rev||0):0;return r}
 function saveBuild(){const f=CUR.f,sig=sigOf(f),now=Date.now();
@@ -629,7 +621,6 @@ function saveNB(f){const sig=sigOf(f),now=Date.now();
   const x=NBPICK,r=mkRecord(f,[{l:CAT.nb,n:x.name,p:x.price,u:0}],x.price,'');
   LAST={sig,rid:r.rid,rev:0,t:now,sent:false,mode:'n'};queueSend(()=>r)}
 function updBuild(){if(!CUR||!CUR.rid)return;CUR.rev=(CUR.rev||0)+1;LAST.rev=CUR.rev;queueSend(curRecord)}
-$('level').addEventListener('change',fillYears);
 
 /* ===== ค้นหาสินค้า ===== */
 $('fCat').innerHTML='<option value="all">ทุกหมวด</option>'+Object.keys(CAT).map(k=>'<option value="'+k+'">'+CAT[k]+'</option>').join('');
@@ -657,7 +648,6 @@ const nV=DB.filter(x=>x.src).length;
 $('dbInfo').textContent='ฐานข้อมูลมี '+DB.length+' รายการ (ตรวจราคาที่ร้านแล้ว '+nV+' รายการ ที่เหลือเป็นราคาประมาณ) ยังไม่ครอบคลุมฮาร์ดแวร์ทุกรุ่น ไม่มี DDR2/DDR3 จอภาพ หรืออุปกรณ์ต่อพ่วง โน้ตบุ๊กมีหลายช่วงราคาแต่รุ่นที่ไม่มีป้าย "ตรวจที่ร้าน" เป็นราคาประมาณ ควรเช็กรุ่นย่อยและราคาที่ร้านก่อนซื้อ';
 $('storeLinks').innerHTML='ตรวจราคาที่ร้าน: '+STORES.map(s=>'<a href="'+s[1]+'" target="_blank" rel="noopener">'+s[0]+'</a>').join(' · ');
 brands();search();
-fillYears();
 if(typeof window!=='undefined')window.PCB={DB,cands,pickBest,check,decent,recDesktop,recNB,sumP,KEYS,coolAdvice,saveBuild,saveNB,nb:()=>NBPICK,setCur:f=>{CUR.f=f},cur:()=>CUR};
 </script>
 <script>
@@ -705,7 +695,7 @@ if(firebaseConfig&&firebaseConfig.projectId&&!/ใส่/.test(firebaseConfig.pr
     if(window.PCB_ADDON)window.PCB_ADDON(list);
   }catch(e){}})();
   window.PCB_SEND=r=>{const d={did:String(DID).slice(0,40),dev:String(DEVSTR||'').slice(0,100),
-    rid:String(r.rid),name:String(r.name).slice(0,60),lv:String(r.lv),yr:Number(r.yr),dept:String(r.dept).slice(0,60),
+    rid:String(r.rid),name:String(r.name).slice(0,60),
     device:String(r.device),budget:Number(r.budget),pur:String(r.pur),cond:String(r.cond),total:Number(r.total),
     items:(r.items||[]).slice(0,15).map(i=>({l:String(i.l).slice(0,40),n:String(i.n).slice(0,160),p:Number(i.p),u:i.u?1:0})),
     cool:String(r.cool||'').slice(0,80),rev:Number(r.rev)||0};return addDoc(collection(db,"builds"),Object.assign({},d,{ts:serverTimestamp()})).then(res=>{tgSend(d);return res})};

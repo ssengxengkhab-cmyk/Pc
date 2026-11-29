@@ -151,8 +151,7 @@ code{background:var(--panel2);padding:1px 6px;border-radius:6px}
 <div class="bar"><div><h2 style="margin:0">📒 รายการจัดสเปก <span id="cnt" class="muted" style="font-size:.9rem"></span></h2><small class="muted" id="live">กำลังเชื่อมต่อ…</small></div>
 <div class="actions" style="margin:0"><button id="csvBtn">⬇️ ส่งออก CSV</button><button id="clrBtn" class="danger">🗑️ ลบทั้งหมด</button></div></div>
 <div class="grid" style="margin-top:14px">
-<div><label for="rQ">ค้นหา (ชื่อ / แผนก)</label><input id="rQ" type="text" autocomplete="off"></div>
-<div><label for="rLv">ระดับ / ชั้นปี</label><select id="rLv"><option value="all">ทั้งหมด</option><option value="ปวช.-1">ปวช. ปีที่ 1</option><option value="ปวช.-2">ปวช. ปีที่ 2</option><option value="ปวช.-3">ปวช. ปีที่ 3</option><option value="ปวส.-1">ปวส. ปีที่ 1</option><option value="ปวส.-2">ปวส. ปีที่ 2</option></select></div>
+<div><label for="rQ">ค้นหา (ชื่อ)</label><input id="rQ" type="text" autocomplete="off"></div>
 </div></div>
 <div id="sideBox"></div>
 <div id="recList"></div>
@@ -584,7 +583,7 @@ document.addEventListener('click',unlockAudio);document.addEventListener('touchs
 function toast(ic,tx){$('toastIc').textContent=ic;$('toastTx').textContent=tx;$('toast').classList.add('show');clearTimeout(TT);TT=setTimeout(()=>$('toast').classList.remove('show'),9000)}
 function notifyNew(x){
   const rev=x.rev>0;
-  const msg=(rev?'แก้ไขสเปก: ':'จัดสเปกเสร็จ: ')+x.name+' ('+x.lv+' ปี '+x.yr+' '+x.dept+') · '+baht(x.total);
+  const msg=(rev?'แก้ไขสเปก: ':'จัดสเปกเสร็จ: ')+x.name+' · '+baht(x.total);
   toast(rev?'✏️':'🔔',msg);
   if($('soundToggle').checked){chime();buzz();setTimeout(()=>speak((rev?'มีการแก้ไขสเปก ':'มีลูกค้าจัดสเปกเสร็จ ')+x.name+' งบ '+Math.round(x.total)+' บาท'),1900)}
   if(document.hidden){unseen++;document.title='('+unseen+') '+baseTitle}
@@ -655,7 +654,7 @@ onAuthStateChanged(auth,u=>{
   });
 });
 
-const sigOf=d=>[d.name,d.lv,d.yr,d.dept,d.device,d.budget,d.pur,d.cond].join('|');
+const sigOf=d=>[d.name,d.device,d.budget,d.pur,d.cond].join('|');
 /* รวมรายการ rid เดียวกัน และรายการที่ข้อมูลเหมือนกันภายใน 5 นาที (กันกดรัว) เหลือฉบับล่าสุด */
 function grouped(){
   const gs=[];
@@ -704,18 +703,18 @@ $('dash').addEventListener('click',async e=>{
 function card(g){
   const x=g.latest,fresh=g.ids.some(i=>freshIds.has(i));
   return '<div class="rec'+(fresh?' fresh':'')+'"><div class="rec-h"><div><strong>'+esc(x.name)+'</strong>'+(fresh?'<span class="badge-new">ใหม่</span>':'')
-  +'<div class="chips-sum"><span class="chip">🎓 '+esc(x.lv)+' ปีที่ '+esc(x.yr)+'</span><span class="chip">🏫 '+esc(x.dept)+'</span><span class="chip">🕒 '+esc(new Date(x._t).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'}))+'</span>'+(g.n>1?'<span class="chip">✏️ แก้ไข '+(g.n-1)+' ครั้ง</span>':'')+'</div></div><div class="price">'+baht(x.total)+'</div></div>'
+  +'<div class="chips-sum"><span class="chip">🕒 '+esc(new Date(x._t).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'}))+'</span>'+(g.n>1?'<span class="chip">✏️ แก้ไข '+(g.n-1)+' ครั้ง</span>':'')+'</div></div><div class="price">'+baht(x.total)+'</div></div>'
   +'<p class="muted">'+(DEV[x.device]||'')+' · งบ '+baht(x.budget)+' · '+esc(PUR[x.pur]||x.pur)+(x.device==='desktop'?' · '+esc(CONDTX[x.cond]||''):'')+'</p>'
   +'<details'+(fresh?' open':'')+'><summary>ดูรายการที่จัดให้</summary><ul>'+(x.items||[]).map(i=>'<li>'+esc(i.l)+': '+esc(i.n)+(i.u?' [มือสอง]':'')+' — '+baht(i.p)+'</li>').join('')+'</ul>'+(x.cool?'<p>❄️ ระบายความร้อน: ต้องใช้ '+esc(x.cool)+'</p>':'')+'</details>'
   +devLine(x)+'<div class="actions"><button class="danger" data-del="'+esc(g.ids.join(','))+'">🗑️ ลบ</button>'+(x.did&&!BLK.has(x.did)?'<button data-block="'+esc(x.did)+'">🚫 บล็อกเครื่องนี้</button>':'')+(x.did&&BLK.has(x.did)?'<span class="chip">🚫 บล็อกแล้ว</span>':'')+'</div></div>';
 }
 function render(){renderSide();
-  const q=$('rQ').value.trim().toLowerCase(),lv=$('rLv').value;
-  const all=grouped(),r=all.filter(g=>{const x=g.latest;return(!q||(x.name+' '+x.dept).toLowerCase().includes(q))&&(lv==='all'||x.lv+'-'+x.yr===lv)});
+  const q=$('rQ').value.trim().toLowerCase();
+  const all=grouped(),r=all.filter(g=>{const x=g.latest;return !q||x.name.toLowerCase().includes(q)});
   $('cnt').textContent='('+all.length+' รายการ)';
   $('recList').innerHTML=r.length?r.map(card).join(''):'<div class="panel muted">ยังไม่มีรายการที่ตรงเงื่อนไข</div>';
 }
-$('rQ').addEventListener('input',render);$('rLv').addEventListener('change',render);
+$('rQ').addEventListener('input',render);
 $('recList').addEventListener('click',async e=>{
   const ids=e.target.dataset.del;if(!ids||!confirm('ลบรายการนี้?'))return;
   try{for(const id of ids.split(','))await deleteDoc(doc(db,'builds',id))}catch(err){toast('⚠️','ลบไม่สำเร็จ')}
@@ -726,8 +725,8 @@ $('clrBtn').addEventListener('click',async()=>{
 });
 $('csvBtn').addEventListener('click',()=>{
   const c=v=>{let s=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'};
-  const head=['วันที่','ชื่อ','ระดับ','ชั้นปี','แผนก','ประเภท','วัตถุประสงค์','สภาพ','งบ','ราคารวม','ชุดระบายความร้อน','รายการ'];
-  const rows=grouped().map(g=>g.latest).map(x=>[new Date(x._t).toLocaleString('th-TH'),x.name,x.lv,x.yr,x.dept,x.device==='laptop'?'โน้ตบุ๊ก':'คอมตั้งโต๊ะ',PUR[x.pur]||x.pur,x.device==='desktop'?CONDTX[x.cond]:'',x.budget,x.total,x.cool,(x.items||[]).map(i=>i.l+': '+i.n+' '+i.p).join(' | ')]);
+  const head=['วันที่','ชื่อ','ประเภท','วัตถุประสงค์','สภาพ','งบ','ราคารวม','ชุดระบายความร้อน','รายการ'];
+  const rows=grouped().map(g=>g.latest).map(x=>[new Date(x._t).toLocaleString('th-TH'),x.name,x.device==='laptop'?'โน้ตบุ๊ก':'คอมตั้งโต๊ะ',PUR[x.pur]||x.pur,x.device==='desktop'?CONDTX[x.cond]:'',x.budget,x.total,x.cool,(x.items||[]).map(i=>i.l+': '+i.n+' '+i.p).join(' | ')]);
   const csv='\ufeff'+[head].concat(rows).map(r=>r.map(c).join(',')).join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='pc-builder-records.csv';document.body.appendChild(a);a.click();a.remove();
 });
