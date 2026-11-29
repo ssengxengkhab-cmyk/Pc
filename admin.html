@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>ผู้ดูแล | PC Builder TH</title>
+<style>
+:root{
+  --bg:#070b16;--bg2:#0d1426;--panel:rgba(22,31,54,.78);--panel2:rgba(34,46,76,.7);--solid:#141c32;
+  --text:#eef3ff;--muted:#9aa9c7;--primary:#7c8cff;--primary2:#22d3ee;--green:#4ade80;--border:rgba(130,150,210,.2);
+  --danger:#fb7185;--warn:#fbbf24;--shadow:0 10px 40px rgba(0,0,0,.35);--grad:linear-gradient(135deg,#7c8cff,#22d3ee);
+}
+body.light{
+  --bg:#eef2fb;--bg2:#e3e9f7;--panel:rgba(255,255,255,.86);--panel2:rgba(232,238,251,.9);--solid:#fff;
+  --text:#172033;--muted:#5d6b85;--border:rgba(60,80,140,.16);--primary:#4a5bf0;--primary2:#0891b2;
+  --green:#15803d;--danger:#be123c;--warn:#a16207;--shadow:0 10px 30px rgba(40,60,120,.12);--grad:linear-gradient(135deg,#4a5bf0,#0891b2);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,"Noto Sans Thai","Sarabun",sans-serif;color:var(--text);line-height:1.65;min-height:100vh;
+  background:radial-gradient(900px 500px at 8% -5%,rgba(124,140,255,.22),transparent 60%),radial-gradient(800px 500px at 100% 5%,rgba(34,211,238,.16),transparent 60%),var(--bg);background-attachment:fixed}
+body.light{background:radial-gradient(900px 500px at 8% -5%,rgba(74,91,240,.14),transparent 60%),radial-gradient(800px 500px at 100% 5%,rgba(8,145,178,.12),transparent 60%),var(--bg)}
+header{position:sticky;top:0;z-index:20;padding:12px 0;border-bottom:1px solid var(--border);background:var(--panel);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.container{width:min(1100px,94%);margin:auto}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:900;letter-spacing:.2px}
+.logo i{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--grad);font-style:normal;font-size:20px;box-shadow:0 6px 18px rgba(124,140,255,.4)}
+.logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hdr-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button,input,select{font:inherit}
+button{cursor:pointer;border:1px solid var(--border);border-radius:12px;padding:10px 16px;color:var(--text);background:var(--panel2);transition:transform .15s,filter .15s,box-shadow .15s}
+button:hover{filter:brightness(1.15);transform:translateY(-1px)}
+button:active{transform:translateY(0)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.primary{background:var(--grad);color:#fff;border:none;font-weight:800;box-shadow:0 8px 24px rgba(124,140,255,.35)}
+.primary.big{padding:14px 22px;font-size:1.05rem;width:100%}
+.switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;font-size:.9rem;padding:8px 12px;border-radius:12px;border:1px solid var(--border);background:var(--panel2);margin:0}
+.switch input{width:auto;margin:0;accent-color:#7c8cff;transform:scale(1.15)}
+main{padding:26px 0 50px}
+.hero{text-align:center;padding:18px 0 10px}
+.hero h1{font-size:clamp(28px,5.5vw,48px);line-height:1.2;margin:12px 0;font-weight:900}
+.hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:640px;margin:0 auto}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.chip{display:inline-flex;gap:6px;align-items:center;padding:6px 13px;border-radius:999px;background:var(--panel2);border:1px solid var(--border);font-size:.86rem;color:var(--muted)}
+.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.panel{padding:24px;border:1px solid var(--border);border-radius:20px;background:var(--panel);margin-bottom:18px;box-shadow:var(--shadow);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.panel h2{margin:0 0 6px;font-size:1.35rem}
+.panel h3{margin:20px 0 10px;font-size:1.05rem}
+label{display:block;font-weight:700;margin-bottom:6px;font-size:.92rem}
+input,select{width:100%;background:var(--solid);color:var(--text);border:1px solid var(--border);padding:12px 13px;border-radius:12px;margin-bottom:14px}
+input:hover,select:hover{border-color:var(--primary)}
+.tabs{display:flex;gap:6px;margin:22px 0 16px;padding:5px;border-radius:16px;background:var(--panel);border:1px solid var(--border);width:fit-content;max-width:100%}
+.tabs button{border:none;background:transparent;padding:9px 20px;font-weight:700;color:var(--muted)}
+.tabs button.active{background:var(--grad);color:#fff;box-shadow:0 6px 16px rgba(124,140,255,.35)}
+.hidden{display:none!important}
+.chips-sum{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 8px}
+.stat{background:var(--panel2);padding:14px 16px;border-radius:16px;border:1px solid var(--border);font-size:.88rem;color:var(--muted)}
+.stat strong{display:block;font-size:1.45rem;color:var(--text);line-height:1.3}
+.stat.hl strong{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.meter{height:10px;border-radius:99px;background:var(--panel2);overflow:hidden;margin:4px 0 18px;border:1px solid var(--border)}
+.meter i{display:block;height:100%;border-radius:99px;background:var(--grad);transition:width .5s}
+.meter i.over{background:linear-gradient(90deg,#fb7185,#f43f5e)}
+.part{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--border)}
+.part:last-of-type{border-bottom:none}
+.pi{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--panel2);border:1px solid var(--border);font-size:1.3rem}
+.pl{display:block;font-size:.78rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.3px}
+.pn{display:block;font-weight:700}
+.part small{display:block;color:var(--muted);font-size:.8rem}
+.price{font-weight:800;white-space:nowrap}
+a{color:#8fa6ff}body.light a{color:#1d4ed8}
+.chk{display:flex;gap:10px;padding:9px 12px;border-radius:12px;background:var(--panel2);margin-bottom:6px;font-size:.92rem;border:1px solid var(--border)}
+.chk b{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:.8rem}
+.chk.ok b{background:#15803d}.chk.warn b{background:#a16207}.chk.bad b{background:#be123c}
+.notice{padding:13px 15px;border-radius:14px;background:var(--panel2);margin:12px 0;border:1px solid var(--border)}
+.success{color:var(--green)}.warning{color:var(--warn)}.error{color:var(--danger)}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.product{padding:18px;background:var(--panel);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+.product:hover{transform:translateY(-3px);border-color:var(--primary)}
+.product h3{margin:0 0 6px;font-size:1.02rem}
+.product p{margin:6px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.alts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cool{position:relative;margin:18px 0;padding:18px 18px 16px;border-radius:18px;background:linear-gradient(135deg,rgba(124,140,255,.16),rgba(34,211,238,.14));border:1px solid var(--primary)}
+.cool.bad{background:rgba(251,113,133,.12);border-color:var(--danger)}
+.cool-h{display:flex;gap:14px;align-items:center}
+.cool-ic{font-size:2.2rem;width:62px;height:62px;border-radius:18px;display:grid;place-items:center;background:var(--panel2);border:1px solid var(--border);flex:none}
+.cool small.k{display:block;color:var(--muted);font-weight:700;font-size:.8rem}
+.cool .need{font-size:1.3rem;font-weight:900;line-height:1.3}
+.cool p{margin:10px 0 0;font-size:.93rem}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;pointer-events:none;z-index:50;width:min(520px,92%);padding:14px 18px;border-radius:16px;background:var(--solid);border:1px solid var(--primary);box-shadow:0 16px 50px rgba(0,0,0,.5);display:flex;gap:12px;align-items:center;transition:all .35s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast b{font-size:1.6rem}
+footer{padding:26px 0;border-top:1px solid var(--border);color:var(--muted);font-size:.9rem}
+.rec{padding:18px;background:var(--panel);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);margin-bottom:12px}
+.rec-h{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.rec details{margin-top:8px}.rec summary{cursor:pointer;font-weight:700;color:var(--primary)}
+.rec ul{margin:8px 0;padding-left:20px}
+.adm{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 14px;border-radius:14px;background:var(--panel2);border:1px solid var(--border);margin:12px 0 16px}
+.adm.on{border-color:var(--green)}
+.adm .actions{margin:0}
+.admlogin{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.admlogin input{margin:0;width:210px}
+#chgBox{width:100%}
+button.danger{background:rgba(251,113,133,.14);border-color:var(--danger);color:var(--danger)}
+.req{color:var(--danger)}
+@media(max-width:650px){.grid,.products,.alts,.stats{grid-template-columns:1fr}.panel{padding:17px}.admlogin input{width:100%}.part{grid-template-columns:auto 1fr}.part .price{grid-column:2}.tabs{width:100%}.tabs button{flex:1;padding:9px 8px}}
+
+.login{max-width:420px;margin:60px auto}
+.badge-new{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:99px;background:var(--grad);color:#fff;font-size:.75rem;font-weight:800}
+.rec.fresh{border-color:var(--green);box-shadow:0 0 0 2px rgba(74,222,128,.35),var(--shadow)}
+.bar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+
+.pmtabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.pmtabs button.on{background:var(--grad);color:#07122b;font-weight:800}
+.pmrow{margin:12px 0}.pmrow label{display:block;margin-bottom:4px}.pmrow small{display:block;margin-top:3px}
+.pmchk{display:flex;flex-wrap:wrap;gap:6px 14px}.pmchk label{display:inline-flex;gap:6px;align-items:center;margin:0}
+.pmmsg{margin:12px 0;padding:10px 12px;border-radius:12px;border:1px solid var(--border)}.pmmsg.bad{color:#fca5a5;border-color:#7f1d1d}.pmmsg.good{color:var(--green)}
+.pmmsg ul{margin:6px 0 0;padding-left:20px}
+#pmBox summary{cursor:pointer;font-size:1.1rem}
+
+.pmbulk{margin:18px 0;padding-top:6px;border-top:1px solid var(--border)}
+.pmbulk textarea{width:100%;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem;white-space:pre;overflow:auto}
+.pmprev{max-height:340px;overflow:auto;margin:8px 0}
+.pmprow{padding:6px 8px;border-bottom:1px solid var(--border);font-size:.92rem}.pmprow.ok{color:var(--green)}.pmprow.no{color:#fca5a5}.pmprow ul{margin:4px 0 0;padding-left:20px;color:#fca5a5}
+code{background:var(--panel2);padding:1px 6px;border-radius:6px}
+</style>
+</head>
+<body>
+<header><div class="container row"><div class="logo"><i aria-hidden="true">🛠️</i>ผู้ดูแล <span>PC Builder TH</span></div>
+<div class="hdr-actions hidden" id="hdrTools">
+<label class="switch" for="soundToggle"><input type="checkbox" id="soundToggle" checked>🔔 เสียง</label>
+<button id="testBtn">🔊 ทดสอบเสียง</button><button id="notifBtn">📲 แจ้งเตือนบนเบราว์เซอร์</button>
+<button id="themeButton">☀️ / 🌙</button>
+<button id="outBtn">ออกจากระบบ</button></div></div></header>
+<main class="container">
+
+<section class="panel login" id="loginBox">
+<h2>🔒 เข้าสู่ระบบผู้ดูแล</h2>
+<p class="muted">หน้านี้สำหรับเจ้าของเว็บเท่านั้น</p>
+<label for="em">อีเมล</label><input id="em" type="email" autocomplete="username">
+<label for="pw">รหัสผ่าน</label><input id="pw" type="password" autocomplete="current-password">
+<button class="primary big" id="inBtn">เข้าสู่ระบบ</button>
+<p class="muted" id="loginMsg" role="alert"></p>
+</section>
+
+<section id="dash" class="hidden">
+<div class="panel">
+<div class="bar"><div><h2 style="margin:0">📒 รายการจัดสเปก <span id="cnt" class="muted" style="font-size:.9rem"></span></h2><small class="muted" id="live">กำลังเชื่อมต่อ…</small></div>
+<div class="actions" style="margin:0"><button id="csvBtn">⬇️ ส่งออก CSV</button><button id="clrBtn" class="danger">🗑️ ลบทั้งหมด</button></div></div>
+<div class="grid" style="margin-top:14px">
+<div><label for="rQ">ค้นหา (ชื่อ)</label><input id="rQ" type="text" autocomplete="off"></div>
+</div></div>
+<div id="sideBox"></div>
+<div id="recList"></div>
+
+<details class="panel" id="pmBox">
+<summary><b>📦 จัดการสินค้า</b> <span class="muted" style="font-size:.9rem">เพิ่มสินค้าใหม่ · แก้ราคา · ซ่อนสินค้า</span></summary>
+<p class="muted">สินค้าที่เพิ่มจะเข้าไปอยู่ในระบบแนะนำสเปกทันที (ลูกค้าเห็นเมื่อเปิดหน้าเว็บใหม่ ภายในประมาณ 10 นาที) ระบบตรวจข้อมูลให้ก่อนบันทึก ถ้าใส่ค่าที่ระบบไม่รู้จักจะไม่ยอมบันทึก</p>
+<div class="pmtabs"><button data-pm-tab="pmAdd">➕ เพิ่มสินค้าใหม่</button><button data-pm-tab="pmEdit">✏️ แก้ราคา/ซ่อนสินค้าเดิม</button><button data-pm-tab="pmBulk">📥 วางหลายรายการ</button><button data-pm-tab="pmListWrap">📋 รายการที่ตั้งไว้</button></div>
+
+<div id="pmAdd">
+ <div class="pmrow"><label for="pmCat">หมวดสินค้า</label><select id="pmCat"></select></div>
+ <div class="pmrow"><label for="pmName">ชื่อสินค้า (ต้องไม่ซ้ำกับที่มีอยู่)</label><input id="pmName" type="text" maxlength="160" placeholder="เช่น GeForce RTX 4070 Ti SUPER 16GB"></div>
+ <div class="pmrow"><label for="pmPrice">ราคา (บาท)</label><input id="pmPrice" type="number" inputmode="numeric"></div>
+ <div class="pmrow"><label for="pmBrand">ยี่ห้อ <span class="muted">(ไม่บังคับ)</span></label><input id="pmBrand" type="text" maxlength="40"></div>
+ <h3>ข้อมูลทางเทคนิค</h3>
+ <div id="pmFields"></div>
+ <h3>ตรวจราคาที่ร้านมาแล้ว? <span class="muted" style="font-size:.85rem">(ไม่บังคับ ถ้ากรอก เว็บจะขึ้นป้าย "ตรวจที่ร้าน" พร้อมลิงก์หน้าสินค้า)</span></h3>
+ <div class="pmrow"><label for="pmShop">ชื่อร้าน</label><input id="pmShop" type="text" maxlength="30" placeholder="เช่น JIB, Advice"></div>
+ <div class="pmrow"><label for="pmUrl">ลิงก์หน้าสินค้า (ขึ้นต้นด้วย https://)</label><input id="pmUrl" type="text" inputmode="url"></div>
+ <div class="pmrow"><label for="pmDate">วันที่ตรวจราคา</label><input id="pmDate" type="date"></div>
+ <button class="primary big" id="pmSave">บันทึกสินค้า</button>
+ <div id="pmMsg" class="pmmsg" role="alert"></div>
+</div>
+
+<div id="pmEdit" class="hidden">
+ <div class="pmrow"><label for="pmItem">เลือกสินค้าเดิมในระบบ</label><select id="pmItem"></select></div>
+ <div class="pmrow"><label for="pmNewPrice">ราคาใหม่ (บาท)</label><input id="pmNewPrice" type="number" inputmode="numeric"></div>
+ <div class="pmrow"><label for="pmEShop">ตรวจที่ร้าน <span class="muted">(ไม่บังคับ)</span></label><input id="pmEShop" type="text" maxlength="30" placeholder="เช่น JIB"></div>
+ <div class="pmrow"><label for="pmEUrl">ลิงก์หน้าสินค้า <span class="muted">(ไม่บังคับ)</span></label><input id="pmEUrl" type="text" inputmode="url"></div>
+ <div class="pmrow"><label for="pmEDate">วันที่ตรวจราคา</label><input id="pmEDate" type="date"></div>
+ <div class="pmrow"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="pmHide"> ซ่อนสินค้านี้ (ระบบจะไม่แนะนำอีก)</label></div>
+ <button class="primary big" id="pmESave">บันทึก</button>
+ <div id="pmMsg2" class="pmmsg" role="alert"></div>
+</div>
+
+<div id="pmBulk" class="hidden"></div>
+
+<div id="pmListWrap" class="hidden"><div id="pmList"></div></div>
+</details>
+</section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"><b id="toastIc">🔔</b><span id="toastTx"></span></div>
+
+<script>
+const BUILTIN=[["cpu","AMD Ryzen 5 5600",4500],["cpu","AMD Ryzen 5 5600G",4590],["cpu","AMD Ryzen 5 7500F",6500],["cpu","AMD Ryzen 5 7600",8900],["cpu","AMD Ryzen 7 7700",12500],["cpu","AMD Ryzen 7 9800X3D",20000],["cpu","AMD Ryzen 9 9900X3D",22000],["cpu","AMD Ryzen 9 9950X3D2",56000],["cpu","Intel Core i3-12100F",3400],["cpu","Intel Core i5-12400",6200],["cpu","Intel Core i5-14400F",9200],["mb","ASRock B450M",2700],["mb","MSI B550M",3800],["mb","Gigabyte B650M",5200],["mb","ASUS B650 ATX",6800],["mb","ASUS X870 ATX",9500],["mb","ASUS X870E ATX",12000],["mb","ASRock H610M",2900],["mb","MSI B660M",4000],["mb","Gigabyte B760M",5000],["mb","ASUS Z790 ATX",8500],["ram","DDR4 16GB 3200 (8GB x 2)",4700],["ram","DDR4 32GB 3200 (16GB x 2)",10500],["ram","Kingston Fury Beast DDR5 5600 16GB (1x16)",9590],["ram","DDR5 32GB 5600 (16GB x 2)",17900],["ram","DDR5 64GB 5600 (32GB x 2)",37000],["gpu","ไม่ใช้การ์ดจอแยก (กราฟิกในซีพียู)",0],["gpu","GeForce RTX 3050 6GB",7000],["gpu","Radeon RX 7600 8GB",11000],["gpu","GeForce RTX 4060 8GB",13500],["gpu","GeForce RTX 4060 Ti 8GB",18500],["gpu","Radeon RX 7800 XT 16GB",23500],["gpu","GeForce RTX 4070 SUPER 12GB",28000],["gpu","GeForce RTX 5080 16GB",67000],["gpu","GeForce RTX 5090 32GB",139000],["ssd","NVMe SSD 500GB",3000],["ssd","Kingston NV3 NVMe SSD 1TB",5190],["ssd","NVMe SSD 2TB",10500],["ssd","HDD 2TB 7200rpm",2000],["psu","PSU 450W",1200],["psu","PSU 550W",1600],["psu","PSU 650W",2200],["psu","PSU 750W",3000],["psu","PSU 850W",3900],["psu","PSU 1200W",7000],["psu","PSU 1600W",10000],["cs","เคส Micro-ATX ขนาดเล็ก",1100],["cs","เคส ATX มาตรฐาน",2000],["cs","เคส ATX ช่องลมใหญ่",3200],["cl","พัดลมซีพียูที่แถมมากับกล่อง",0],["cl","พัดลมระบายความร้อน Tower",1200],["cl","ชุดน้ำ AIO 240mm",2600],["cl","DeepCool LM360 ชุดน้ำ AIO 360mm",3690],["pc","JIB Maru Ryzen 5 5600 / RTX 3050 6GB / 16GB DDR4 / 500GB",24640],["pc","JIB Maru Ryzen 5 5600 / RTX 5050 8GB / 16GB DDR4 / 500GB",27140],["pc","JIB Zarukon Ryzen 7 9800X3D / RTX 5080 / 32GB DDR5 / 1TB",129650],["pc","NVIDIA RTX 5090 FE Set Ryzen 9 9900X3D / 64GB / 2TB",233290],["pc","NVIDIA RTX 5090 FE Set Ryzen 9 9950X3D2 / 64GB / 2TB",270490],["nb","ASUS Vivobook Go 15 M1504FA-NJ516W",12990],["nb","ASUS Vivobook Go 15 M1504FA-NJ501WS",15990],["nb","ASUS Vivobook 16 V3607VU-RP596W",30990],["nb","ASUS Vivobook 16 V3607VU-RP745W",34990],["nb","ASUS TUF Gaming F16 FX608JPR-QT201W",59990],["nb","Acer Aspire Go 15 (Core i3 / 8GB / 256GB)",8990],["nb","Lenovo IdeaPad Slim 3 (Ryzen 5 / 16GB / 512GB)",17990],["nb","ASUS Vivobook 14 OLED (Core 5 / 16GB / 512GB)",24990],["nb","Lenovo LOQ 15 (Core i5 / RTX 4060 / 16GB / 512GB)",42990],["nb","MSI Katana 15 (Core i7 / RTX 4060 / 16GB / 1TB)",49990],["nb","Lenovo Legion 5 (Ryzen 7 / RTX 5060 / 32GB / 1TB)",57990],["nb","ASUS Vivobook Pro 16 OLED (Ryzen 9 / RTX 4060 / 32GB / 1TB)",79990],["nb","ASUS ROG Strix G16 (Core i9 / RTX 5070 Ti / 32GB / 1TB)",99990],["nb","ASUS ROG Zephyrus G16 (Core Ultra 9 / RTX 5080 / 32GB / 2TB)",139990],["nb","MSI Raider 18 HX (Core Ultra 9 / RTX 5080 / 64GB / 2TB)",169990],["nb","MSI Titan 18 HX (Core Ultra 9 / RTX 5090 / 64GB / 4TB)",239990],["cpu","Intel Core i3-12100 (มีกราฟิกในตัว)",4000],["cpu","Intel Pentium Gold G7400",2800],["ram","DDR4 8GB 3200 (8GB x 1)",2200],["ssd","NVMe SSD 256GB",1500],["psu","PSU 350W",900],["cpu","AMD Ryzen 5 5500",3300],["cpu","AMD Ryzen 7 5700X",5900],["cpu","AMD Ryzen 7 5700X3D",7900],["cpu","AMD Ryzen 5 9600X",8900],["cpu","AMD Ryzen 7 9700X",12900],["cpu","AMD Ryzen 7 7800X3D",16500],["cpu","AMD Ryzen 9 9900X",15900],["cpu","Intel Core i5-13400F",6900],["cpu","Intel Core i7-12700F",8700],["cpu","Intel Core i5-14600KF",10900],["cpu","Intel Core i7-14700KF",14500],["cpu","Intel Core i9-14900K",19900],["mb","MSI B550 Tomahawk ATX",5400],["mb","MSI B760M DDR4",4600],["mb","MSI B850M",6900],["mb","ASUS Z790 DDR4 ATX",7600],["ram","DDR4 64GB 3200 (32GB x 2)",20000],["gpu","Radeon RX 6600 8GB",6500],["gpu","GeForce RTX 5050 8GB",9900],["gpu","GeForce RTX 5060 8GB",12900],["gpu","GeForce RTX 5060 Ti 16GB",17900],["gpu","Radeon RX 9060 XT 16GB",15900],["gpu","GeForce RTX 5070 12GB",21900],["gpu","Radeon RX 9070 16GB",24500],["gpu","Radeon RX 9070 XT 16GB",27500],["gpu","GeForce RTX 5070 Ti 16GB",36500],["psu","PSU 1000W",5200],["cs","เคส mATX ช่องลมดี",1800],["cs","เคส ATX Mesh พัดลมหน้า",2800],["cs","เคส Full Tower ATX",5500],["cl","พัดลมระบายความร้อน Tower คู่",1800],["cl","ชุดน้ำ AIO 280mm",3200],["cl","ชุดน้ำ AIO 420mm",5500]];
+/* ===== ตรวจรายการสินค้าที่เพิ่มเองใน products.jsonl (1 บรรทัด = 1 สินค้า) ===== */
+const PV_SOCKETS=['AM5','AM4','AM3+','FM2+','LGA1851','LGA1700','LGA1200','LGA1151','LGA1150','LGA1155'],PV_GENS=['am5','am5-9k','am4-5k','am4-3k','am4-1k','am3p','fm2p','u2','i14','i12','i11','i10','i8','i6','i4','i2'],PV_MEM=['DDR5','DDR4','DDR3'],PV_FORMS=['mATX','ATX'],PV_PU='gwpvxn';
+const PV_SPEC={
+  cpu:{s:['e',PV_SOCKETS],gen:['e',PV_GENS],w:['n',10,400],p:['n',1,300],ig:['b'],bx:['b'],ct:['i',0,3],bt:['i',1,3]},
+  mb:{s:['e',PV_SOCKETS],m:['e',PV_MEM],f:['e',PV_FORMS],t:['i',1,3],u:['a',PV_GENS,'opt'],g:['a',PV_GENS,'opt']},
+  ram:{m:['e',PV_MEM],gb:['n',4,256]},
+  gpu:{w:['n',0,700],l:['n',0,450],p:['n',1,400],pc:['i',0,3]},
+  ssd:{gb:['n',120,16000],t:['e',['NVMe','HDD']]},
+  psu:{w:['n',200,2000],pc:['i',0,3]},
+  cs:{f:['a',PV_FORMS],l:['n',150,550],r:['n',0,480],ch:['n',100,230]},
+  cl:{t:['i',0,3],cw:['n',50,700],r:['n',0,480],h:['n',0,230]},
+  nb:{cpu:['s'],gpu:['s'],gt:['e',['ในตัว','แยก']],ram:['n',2,256],ssd:['s'],scr:['s'],p:['n',1,200]}
+};
+function pvCheck(o,names){
+  const e=[];
+  if(!o||typeof o!=='object'||Array.isArray(o))return['ไม่ใช่รูปแบบ JSON ที่ถูกต้อง'];
+  const isN=v=>typeof v==='number'&&isFinite(v);
+  if(!PV_SPEC[o.cat])e.push('cat ต้องเป็นหนึ่งใน '+Object.keys(PV_SPEC).join(', '));
+  if(typeof o.name!=='string'||o.name.trim().length<3||o.name.length>160)e.push('name ต้องเป็นข้อความยาว 3-160 ตัวอักษร');
+  else if(names&&names.has(o.name))e.push('ชื่อ "'+o.name+'" มีอยู่แล้ว');
+  if(!isN(o.price)||o.price<300||o.price>500000)e.push('price ต้องเป็นตัวเลข 300-500000');
+  if(o.cond!==undefined&&o.cond!=='new')e.push('ระบบรับเฉพาะสินค้ามือหนึ่ง');
+  if(o.pu!==undefined&&!(typeof o.pu==='string'&&o.pu.length&&[...o.pu].every(c=>PV_PU.includes(c))))e.push('pu ต้องเป็นตัวอักษรจาก g w p v x n เท่านั้น');
+  if(o.cat==='nb'&&o.pu===undefined)e.push('โน้ตบุ๊กต้องมี pu (ใช้กับงานอะไร เช่น "wpn")');
+  if(o.url!==undefined&&!(typeof o.url==='string'&&/^https:\/\/\S+$/.test(o.url)))e.push('url ต้องขึ้นต้นด้วย https://');
+  const def=PV_SPEC[o.cat];
+  if(def){
+    const sp=o.spec;
+    if(!sp||typeof sp!=='object'||Array.isArray(sp))e.push('ต้องมี spec เป็น {...}');
+    else{
+      for(const k of Object.keys(sp))if(!def[k])e.push('spec มีช่อง "'+k+'" ที่ระบบไม่รู้จัก (พิมพ์ผิดหรือเปล่า)');
+      for(const [k,d] of Object.entries(def)){
+        const v=sp[k],t=d[0],opt=d[d.length-1]==='opt';
+        if(v===undefined){if(!opt)e.push('spec ขาดช่อง "'+k+'"');continue}
+        if(t==='n'&&!(isN(v)&&v>=d[1]&&v<=d[2]))e.push('spec.'+k+' ต้องเป็นตัวเลข '+d[1]+'-'+d[2]);
+        else if(t==='i'&&!(Number.isInteger(v)&&v>=d[1]&&v<=d[2]))e.push('spec.'+k+' ต้องเป็นจำนวนเต็ม '+d[1]+'-'+d[2]);
+        else if(t==='b'&&!(v===0||v===1))e.push('spec.'+k+' ต้องเป็น 0 หรือ 1');
+        else if(t==='e'&&!d[1].includes(v))e.push('spec.'+k+' ต้องเป็นหนึ่งใน '+d[1].join(', ')+' (ค่าใหม่ต้องให้ผู้พัฒนาแก้โค้ดก่อน)');
+        else if(t==='a'&&!(Array.isArray(v)&&v.length&&v.every(x=>d[1].includes(x))))e.push('spec.'+k+' ต้องเป็นรายการจาก '+d[1].join(', '));
+        else if(t==='s'&&!(typeof v==='string'&&v.length>0&&v.length<=120))e.push('spec.'+k+' ต้องเป็นข้อความ');
+      }
+    }
+  }
+  return e;
+}
+
+
+/* ===== ตัวจัดการสินค้า (หลังบ้าน): เพิ่มสินค้าใหม่ / แก้ราคา-ซ่อนสินค้าเดิม ===== */
+const PM_CATS={cpu:'ซีพียู',mb:'เมนบอร์ด',ram:'RAM',gpu:'การ์ดจอ',ssd:'SSD',psu:'PSU',cs:'เคส',cl:'ชุดระบายความร้อน',nb:'โน้ตบุ๊ก',pc:'คอมประกอบสำเร็จ'};
+const PM_B=[[0,'ไม่มี'],[1,'มี']];
+const PM_T3=[[1,'1 ระดับเริ่มต้น'],[2,'2 ระดับกลาง'],[3,'3 ระดับสูง']];
+const PM_F={
+ cpu:[
+  {k:'s',l:'ซ็อกเก็ต',t:'e',o:[['AM4','AM4'],['AM5','AM5'],['LGA1700','LGA1700 (Intel)']]},
+  {k:'gen',l:'ตระกูล (ใช้ตรวจความเข้ากันได้กับเมนบอร์ด)',t:'e',o:[['am4-3k','AMD AM4 Ryzen 3000'],['am4-5k','AMD AM4 Ryzen 5000'],['am5','AMD AM5 (Ryzen 7000/9000)'],['i12','Intel เจน 12'],['i14','Intel เจน 13-14']]},
+  {k:'w',l:'กำลังไฟสูงสุดโดยประมาณ (วัตต์)',t:'n',h:'เช่น Ryzen 5 5600 = 75, Ryzen 7 7700 = 90, Core i7-14700KF = 220'},
+  {k:'p',l:'คะแนนประสิทธิภาพ',t:'n',h:'เทียบกับรุ่นใกล้เคียง: Ryzen 5 5600 = 55, Ryzen 5 7600 = 70, Ryzen 7 7700 = 78, Ryzen 7 9800X3D = 100'},
+  {k:'ig',l:'มีกราฟิกในตัว',t:'b'},
+  {k:'bx',l:'มีพัดลมแถมในกล่อง',t:'b'},
+  {k:'ct',l:'ชุดระบายความร้อนที่ต้องใช้',t:'e',num:1,o:[[0,'0 พัดลมที่แถมพอ'],[1,'1 พัดลมทาวเวอร์'],[2,'2 ชุดน้ำ 240 หรือทาวเวอร์คู่'],[3,'3 ชุดน้ำ 360']]},
+  {k:'bt',l:'ระดับเมนบอร์ดขั้นต่ำ',t:'e',num:1,o:PM_T3}],
+ mb:[
+  {k:'s',l:'ซ็อกเก็ต',t:'e',o:[['AM4','AM4'],['AM5','AM5'],['LGA1700','LGA1700 (Intel)']]},
+  {k:'m',l:'ชนิด RAM ที่รองรับ',t:'e',o:[['DDR4','DDR4'],['DDR5','DDR5']]},
+  {k:'f',l:'ขนาดบอร์ด',t:'e',o:[['mATX','Micro-ATX'],['ATX','ATX']]},
+  {k:'t',l:'ระดับเมนบอร์ด',t:'e',num:1,o:PM_T3,h:'1 = รุ่นเริ่มต้น (A/H) · 2 = รุ่นกลาง (B) · 3 = รุ่นสูง (Z/X)'},
+  {k:'u',l:'ซีพียูตระกูลที่ต้องอัปเดต BIOS ก่อนใช้ (ถ้ามี)',t:'a',opt:1,o:[['am4-3k','AM4 Ryzen 3000'],['am4-5k','AM4 Ryzen 5000'],['am5','AM5'],['i12','Intel เจน 12'],['i14','Intel เจน 13-14']]}],
+ ram:[
+  {k:'m',l:'ชนิด',t:'e',o:[['DDR4','DDR4'],['DDR5','DDR5']]},
+  {k:'gb',l:'ความจุรวม (GB)',t:'n',h:'ถ้าเป็นแพ็กคู่ ให้นับรวม เช่น 2x16GB = 32'}],
+ gpu:[
+  {k:'w',l:'กำลังไฟของการ์ดจอ (วัตต์)',t:'n'},
+  {k:'l',l:'ความยาวการ์ด (มม.)',t:'n'},
+  {k:'p',l:'คะแนนประสิทธิภาพ',t:'n',h:'เทียบกับรุ่นใกล้เคียง: RTX 4060 = 46, RTX 5060 Ti = 63, RTX 4070 SUPER = 80, RTX 5070 Ti = 97, RTX 5080 = 115, RTX 5090 = 160'},
+  {k:'pc',l:'สายไฟที่ต้องต่อ',t:'e',num:1,o:[[0,'0 ไม่ต้องต่อไฟเพิ่ม'],[1,'1 สาย 8-pin เส้นเดียว'],[2,'2 สาย 8-pin สองเส้น'],[3,'3 สาย 16-pin (12V-2x6)']]}],
+ ssd:[
+  {k:'gb',l:'ความจุ (GB)',t:'n',h:'เช่น 500, 1000, 2000'},
+  {k:'t',l:'ชนิด',t:'e',o:[['NVMe','NVMe'],['HDD','HDD']]}],
+ psu:[
+  {k:'w',l:'กำลังไฟ (วัตต์)',t:'n'},
+  {k:'pc',l:'รองรับสายไฟการ์ดจอสูงสุด',t:'e',num:1,o:[[0,'0 ไม่มีสายการ์ดจอ'],[1,'1 สาย 8-pin เส้นเดียว'],[2,'2 สาย 8-pin สองเส้น'],[3,'3 สาย 16-pin (12V-2x6)']]}],
+ cs:[
+  {k:'f',l:'รองรับเมนบอร์ดขนาด',t:'a',o:[['mATX','Micro-ATX'],['ATX','ATX']]},
+  {k:'l',l:'ความยาวการ์ดจอสูงสุด (มม.)',t:'n'},
+  {k:'r',l:'หม้อน้ำสูงสุด (มม.)',t:'n',h:'0 = ไม่รองรับชุดน้ำ'},
+  {k:'ch',l:'ความสูงพัดลมซีพียูสูงสุด (มม.)',t:'n'}],
+ cl:[
+  {k:'t',l:'ระดับการระบายความร้อน',t:'e',num:1,o:[[0,'0 พัดลมธรรมดา'],[1,'1 พัดลมทาวเวอร์'],[2,'2 ชุดน้ำ 240 หรือทาวเวอร์คู่'],[3,'3 ชุดน้ำ 360']]},
+  {k:'cw',l:'ระบายความร้อนได้ (วัตต์)',t:'n'},
+  {k:'r',l:'ขนาดหม้อน้ำ (มม.)',t:'n',h:'0 = พัดลมอากาศ'},
+  {k:'h',l:'ความสูงของพัดลม (มม.)',t:'n',h:'0 = ชุดน้ำ'}],
+ nb:[
+  {k:'cpu',l:'ซีพียู',t:'s'},{k:'gpu',l:'การ์ดจอ',t:'s'},
+  {k:'gt',l:'ชนิดการ์ดจอ',t:'e',o:[['ในตัว','ในตัว'],['แยก','แยก']]},
+  {k:'ram',l:'RAM (GB)',t:'n'},{k:'ssd',l:'ความจุ SSD (ข้อความ เช่น 512GB)',t:'s'},{k:'scr',l:'หน้าจอ (ข้อความ)',t:'s'},
+  {k:'p',l:'คะแนนประสิทธิภาพทั้งเครื่อง',t:'n',h:'เทียบกับรุ่นใกล้เคียง: โน้ตบุ๊กออฟฟิศ ≈ 18 · RTX 3050 ≈ 38 · RTX 4060 ≈ 62'}]
+};
+
+const PM_SOCK=[['AM5','AM5 (Ryzen 7000/8000/9000)'],['AM4','AM4 (Ryzen 1000-5000)'],['AM3+','AM3+ (AMD FX)'],['FM2+','FM2+ (AMD A-series)'],['LGA1851','LGA1851 (Intel Core Ultra 200S)'],['LGA1700','LGA1700 (Intel เจน 12-14)'],['LGA1200','LGA1200 (Intel เจน 10-11)'],['LGA1151','LGA1151 (Intel เจน 6-9)'],['LGA1150','LGA1150 (Intel เจน 4-5)'],['LGA1155','LGA1155 (Intel เจน 2-3)']];
+const PM_GEN=[['am5','AMD AM5 · Ryzen 7000/8000'],['am5-9k','AMD AM5 · Ryzen 9000'],['am4-5k','AMD AM4 · Ryzen 5000'],['am4-3k','AMD AM4 · Ryzen 3000'],['am4-1k','AMD AM4 · Ryzen 1000/2000'],['am3p','AMD AM3+ · FX'],['fm2p','AMD FM2+ · A-series'],['u2','Intel Core Ultra 200S'],['i14','Intel เจน 13-14'],['i12','Intel เจน 12'],['i11','Intel เจน 11'],['i10','Intel เจน 10'],['i8','Intel เจน 8-9'],['i6','Intel เจน 6-7'],['i4','Intel เจน 4-5'],['i2','Intel เจน 2-3']];
+const PM_MEM=[['DDR5','DDR5'],['DDR4','DDR4'],['DDR3','DDR3']];
+(function(){const set=(c,k,o)=>{PM_F[c].find(x=>x.k===k).o=o};
+  set('cpu','s',PM_SOCK);set('cpu','gen',PM_GEN);set('mb','s',PM_SOCK);set('mb','m',PM_MEM);set('mb','u',PM_GEN);set('ram','m',PM_MEM);
+  PM_F.mb.push({k:'g',l:'ตระกูลซีพียูที่เมนบอร์ดรองรับ (ไม่เลือก = ไม่ตรวจตระกูล)',t:'a',opt:1,o:PM_GEN,h:'ใช้ตรวจความเข้ากันได้กับซีพียู ถ้าเลือกไว้ ซีพียูตระกูลอื่นที่ซ็อกเก็ตเดียวกันจะถูกตัดออก เช่น เมนบอร์ด LGA1151 ชิปเซ็ต 100/200 รองรับเฉพาะ Intel เจน 6-7'})})();
+const PM_PU=[['g','เกม'],['w','ทำงานทั่วไป/เรียน'],['p','เขียนโปรแกรม'],['v','ตัดต่อวิดีโอ'],['x','กราฟิก 3D'],['n','ใช้งานทั่วไป']];
+const pmEsc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pmId=(p,name)=>p+Array.from(new TextEncoder().encode(String(name))).map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,200);
+const pmToday=()=>new Date(Date.now()+7*3600000).toISOString().slice(0,10);
+
+const PM_HDR={cat:'cat',หมวด:'cat',หมวดสินค้า:'cat',name:'name',ชื่อ:'name',ชื่อสินค้า:'name',price:'price',ราคา:'price',cond:'cond',สภาพ:'cond',b:'b',brand:'b',ยี่ห้อ:'b',shop:'shop',ร้าน:'shop',ชื่อร้าน:'shop',url:'url',ลิงก์:'url',link:'url',date:'date',pricedate:'date',วันที่:'date',pu:'pu',งาน:'pu',เหมาะกับงาน:'pu',n:'n',note:'n',หมายเหตุ:'n',pro:'pro',ข้อดี:'pro',con:'con',ข้อควรระวัง:'con'};
+const PM_CATMAP={ซีพียู:'cpu',cpu:'cpu',เมนบอร์ด:'mb',mb:'mb',mainboard:'mb',motherboard:'mb',ram:'ram',แรม:'ram',การ์ดจอ:'gpu',gpu:'gpu',vga:'gpu',ssd:'ssd',psu:'psu',พาวเวอร์:'psu',พาวเวอร์ซัพพลาย:'psu',เคส:'cs',case:'cs',cs:'cs',ชุดระบายความร้อน:'cl',คูลเลอร์:'cl',cooler:'cl',cl:'cl',โน้ตบุ๊ก:'nb',โน๊ตบุ๊ก:'nb',notebook:'nb',laptop:'nb',nb:'nb'};
+const PM_EX={
+ cpu:{name:'AMD Ryzen 5 7600',price:7200,s:'AM5',gen:'am5',w:90,p:70,ig:1,bx:1,ct:0,bt:2},
+ mb:{name:'MSI B650M Mortar',price:5500,s:'AM5',m:'DDR5',f:'mATX',t:2},
+ ram:{name:'DDR5 32GB 6000 (16GB x 2)',price:9900,m:'DDR5',gb:32},
+ gpu:{name:'GeForce RTX 5060 Ti 16GB',price:17900,w:180,l:250,p:63,pc:1},
+ ssd:{name:'NVMe SSD 1TB',price:2900,gb:1000,t:'NVMe'},
+ psu:{name:'PSU 650W 80+ Bronze',price:1800,w:650,pc:2},
+ cs:{name:'เคส ATX Mesh พัดลมหน้า',price:2800,f:'ATX|mATX',l:380,r:360,ch:165},
+ cl:{name:'พัดลมทาวเวอร์ ตัวอย่าง',price:1200,t:1,cw:200,r:0,h:155},
+ nb:{name:'Acer Nitro V 15 (RTX 4050)',price:32990,cpu:'Core i5-13420H',gpu:'RTX 4050 6GB',gt:'แยก',ram:16,ssd:'512GB',scr:'15.6 นิ้ว 144Hz',p:52,pu:'gwp'}
+};
+const PM_SPECKEYS=[...new Set(Object.values(PM_F).flat().map(f=>f.k))];
+const PM_NUMRE=/-?\d+(?:\.\d+)?/;
+window.PM=(function(){
+  let api=null,docs=[];const $=id=>document.getElementById(id);
+  const names=()=>new Set(BUILTIN.map(x=>x[1]).concat(docs.filter(d=>d.type!=='edit').map(d=>d.name)));
+  function field(f){
+    const id='pmf_'+f.k,help=f.h?'<small class="muted">'+pmEsc(f.h)+'</small>':'';
+    let inp;
+    if(f.t==='e')inp='<select id="'+id+'">'+f.o.map(o=>'<option value="'+pmEsc(o[0])+'">'+pmEsc(o[1])+'</option>').join('')+'</select>';
+    else if(f.t==='b')inp='<select id="'+id+'">'+PM_B.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('')+'</select>';
+    else if(f.t==='a')inp='<div class="pmchk">'+f.o.map(o=>'<label><input type="checkbox" name="'+id+'" value="'+pmEsc(o[0])+'"> '+pmEsc(o[1])+'</label>').join(' ')+'</div>';
+    else if(f.t==='n')inp='<input id="'+id+'" type="number" inputmode="decimal" step="any">';
+    else inp='<input id="'+id+'" type="text" maxlength="120">';
+    return '<div class="pmrow"><label for="'+id+'">'+pmEsc(f.l)+(f.opt?' <span class="muted">(ไม่บังคับ)</span>':'')+'</label>'+inp+help+'</div>';
+  }
+  function renderFields(){
+    const cat=$('pmCat').value,fs=PM_F[cat];
+    let h=fs.map(field).join('');
+    if(cat==='nb')h+='<div class="pmrow"><label>เหมาะกับงาน (เลือกอย่างน้อย 1)</label><div class="pmchk">'+PM_PU.map(o=>'<label><input type="checkbox" name="pmf_pu" value="'+o[0]+'"> '+o[1]+'</label>').join(' ')+'</div></div>'
+      +'<div class="pmrow"><label for="pmf_pro">ข้อดี (ไม่บังคับ)</label><input id="pmf_pro" type="text" maxlength="200"></div><div class="pmrow"><label for="pmf_con">ข้อควรระวัง (ไม่บังคับ)</label><input id="pmf_con" type="text" maxlength="200"></div>';
+    $('pmFields').innerHTML=h;
+  }
+  function collect(){
+    const cat=$('pmCat').value,spec={};
+    PM_F[cat].forEach(f=>{
+      const id='pmf_'+f.k;
+      if(f.t==='a'){const v=[...document.querySelectorAll('input[name="'+id+'"]:checked')].map(x=>x.value);if(v.length||!f.opt)spec[f.k]=v;return}
+      const el=$(id);if(!el)return;let v=el.value;
+      if(f.t==='s'){spec[f.k]=v.trim();return}
+      if(v===''){spec[f.k]=undefined;return}
+      spec[f.k]=(f.t==='n'||f.t==='b'||f.num)?Number(v):v;
+    });
+    const o={type:'add',cat,name:$('pmName').value.trim(),price:Number($('pmPrice').value),spec};
+    const b=$('pmBrand').value.trim();if(b)o.b=b;
+    const shop=$('pmShop').value.trim(),url=$('pmUrl').value.trim();
+    if(shop)o.shop=shop;if(url)o.url=url;if(shop||url)o.priceDate=$('pmDate').value||pmToday();
+    if(cat==='nb'){const pu=[...document.querySelectorAll('input[name="pmf_pu"]:checked')].map(x=>x.value).join('');if(pu)o.pu=pu;
+      ['pro','con'].forEach(k=>{const v=$('pmf_'+k).value.trim();if(v)o[k]=v})}
+    return o;
+  }
+  function msg(id,html,bad){const el=$(id);el.className='pmmsg '+(bad?'bad':'good');el.innerHTML=html}
+  async function saveNew(){
+    const o=collect(),errs=pvCheck(o,names());
+    if(errs.length){msg('pmMsg','<b>ยังบันทึกไม่ได้ ตรวจสอบดังนี้</b><ul>'+errs.map(e=>'<li>'+pmEsc(e)+'</li>').join('')+'</ul>',true);return}
+    try{await api.save(pmId('p_',o.name),o);msg('pmMsg','บันทึกแล้ว: '+pmEsc(o.name)+' (ลูกค้าจะเห็นเมื่อเปิดหน้าเว็บใหม่ ภายในประมาณ 10 นาที)',false);$('pmName').value='';$('pmPrice').value='';renderFields()}
+    catch(e){msg('pmMsg','บันทึกไม่สำเร็จ ตรวจว่าวางกฎ firestore.rules ตัวใหม่ใน Firebase แล้ว',true)}
+  }
+  function fillBuiltin(){
+    const g={};BUILTIN.forEach(x=>{(g[x[0]]=g[x[0]]||[]).push(x)});
+    $('pmItem').innerHTML=Object.keys(PM_CATS).filter(c=>g[c]).map(c=>'<optgroup label="'+pmEsc(PM_CATS[c])+'">'+g[c].map(x=>'<option value="'+pmEsc(x[1])+'">'+pmEsc(x[1])+' — '+x[2].toLocaleString('th-TH')+' บาท</option>').join('')+'</optgroup>').join('');
+  }
+  async function saveEdit(){
+    const name=$('pmItem').value,hide=$('pmHide').checked,price=$('pmNewPrice').value;
+    const o={type:'edit',name};
+    if(hide)o.hide=true;
+    else{const n=Number(price);if(!(n>=300&&n<=500000)){msg('pmMsg2','ใส่ราคาใหม่เป็นตัวเลข 300 ถึง 500000 หรือติ๊ก "ซ่อนสินค้านี้"',true);return}o.price=n;
+      const shop=$('pmEShop').value.trim(),url=$('pmEUrl').value.trim();
+      if(shop&&/^https:\/\/\S+$/.test(url)){o.shop=shop;o.url=url}else if(shop||url){msg('pmMsg2','ถ้าจะระบุร้าน ต้องใส่ทั้งชื่อร้านและลิงก์ที่ขึ้นต้นด้วย https://',true);return}
+      o.priceDate=$('pmEDate').value||pmToday()}
+    try{await api.save(pmId('o_',name),o);msg('pmMsg2','บันทึกแล้ว: '+pmEsc(name),false);$('pmNewPrice').value='';$('pmHide').checked=false}
+    catch(e){msg('pmMsg2','บันทึกไม่สำเร็จ ตรวจว่าวางกฎ firestore.rules ตัวใหม่ใน Firebase แล้ว',true)}
+  }
+  function renderList(){
+    const box=$('pmList');if(!docs.length){box.innerHTML='<p class="muted">ยังไม่มีสินค้าที่เพิ่มหรือแก้ไว้</p>';return}
+    box.innerHTML=docs.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name),'th')).map(d=>{
+      const add=d.type!=='edit',t=add?'<span class="chip">เพิ่มใหม่ · '+pmEsc(PM_CATS[d.cat]||d.cat)+'</span>':(d.hide?'<span class="chip">ซ่อน</span>':'<span class="chip">แก้ราคา</span>');
+      const pr=d.hide?'':'<b>'+Number(d.price).toLocaleString('th-TH')+' บาท</b>'+(d.shop?' · ตรวจที่ '+pmEsc(d.shop)+' '+pmEsc(d.priceDate||''):'');
+      return '<div class="rec"><div class="rec-h"><strong>'+pmEsc(d.name)+'</strong>'+t+'</div><p class="muted">'+pr+'</p><div class="actions">'
+        +(add&&!d.hide?'<button data-pm-price="'+pmEsc(d.id)+'">✏️ แก้ราคา</button>':'')+'<button class="danger" data-pm-del="'+pmEsc(d.id)+'">'+(add?'🗑️ ลบ':'↩️ ยกเลิกการแก้')+'</button></div></div>'}).join('');
+  }
+
+  /* ===== วางหลายรายการ (คัดลอกจาก Excel / Google Sheets) ===== */
+  function parseTable(text){
+    text=String(text).replace(/^\uFEFF/,'');
+    const first=text.split(/\r?\n/).find(l=>l.trim())||'';
+    const d=first.includes('\t')?'\t':((first.match(/;/g)||[]).length>(first.match(/,/g)||[]).length?';':',');
+    const rows=[];let row=[],cur='',q=false;
+    for(let i=0;i<text.length;i++){const c=text[i];
+      if(q){if(c==='"'){if(text[i+1]==='"'){cur+='"';i++}else q=false}else cur+=c}
+      else if(c==='"'&&cur==='')q=true;
+      else if(c===d){row.push(cur);cur=''}
+      else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cur);cur='';if(row.some(x=>x.trim()!==''))rows.push(row);row=[]}
+      else cur+=c}
+    row.push(cur);if(row.some(x=>x.trim()!==''))rows.push(row);
+    return rows.map(r=>r.map(x=>x.trim()));
+  }
+  const num=v=>{const m=String(v).replace(/,/g,'').match(PM_NUMRE);return m?Number(m[0]):NaN};
+  const lc=v=>String(v).trim().toLowerCase();
+  function convert(f,raw){
+    const v=String(raw).trim();
+    if(v==='')return undefined;
+    if(f.t==='s')return v;
+    if(f.t==='n'){const n=num(v);return isNaN(n)?v:n}
+    if(f.t==='b'){const l=lc(v);if(['1','มี','yes','y','true','ใช่'].includes(l))return 1;if(['0','ไม่มี','no','n','false','ไม่','ไม่ใช่'].includes(l))return 0;return v}
+    if(f.t==='e'){const l=lc(v);const hit=f.o.find(o=>lc(o[0])===l);if(hit)return hit[0];if(f.num){const n=num(v);if(!isNaN(n))return n}return v}
+    if(f.t==='a'){return v.split(/[|,\/\s]+/).filter(Boolean).map(x=>{const hit=f.o.find(o=>lc(o[0])===lc(x));return hit?hit[0]:x})}
+    return v;
+  }
+  function convPu(v){
+    const out=[];String(v).split(/[|,\/\s]+/).filter(Boolean).forEach(x=>{
+      if(/^[gwpvxn]+$/i.test(x)){x.toLowerCase().split('').forEach(c=>out.push(c));return}
+      const hit=PM_PU.find(p=>x.includes(p[1])||p[1].includes(x));out.push(hit?hit[0]:x)});
+    return [...new Set(out)].join('');
+  }
+  const COMMON=['cat','name','price','cond','b','shop','url','date','pu','n','pro','con'];
+  function productsFromTable(text){
+    const t=parseTable(text);if(t.length<2)return{error:'ต้องมีแถวหัวคอลัมน์ 1 แถว และแถวสินค้าอย่างน้อย 1 แถว',rows:[]};
+    const hdr=t[0].map(h=>{const l=lc(h).replace(/\s+/g,'');return PM_HDR[l]||(PM_SPECKEYS.includes(l)?l:null)});
+    const unknown=t[0].filter((h,i)=>!hdr[i]&&h!=='');
+    if(!hdr.includes('cat')||!hdr.includes('name')||!hdr.includes('price'))return{error:'หัวคอลัมน์ต้องมีอย่างน้อย cat (หมวด), name (ชื่อ) และ price (ราคา)',rows:[]};
+    const seen=names(),out=[];
+    t.slice(1).forEach((r,ri)=>{
+      const g={};hdr.forEach((h,i)=>{if(h&&r[i]!==undefined&&String(r[i]).trim()!=='')g[h]=r[i]});
+      const errs=[],catRaw=g.cat,cat=catRaw?PM_CATMAP[lc(catRaw)]:null;
+      const o={type:'add'};
+      if(!cat){errs.push('ไม่รู้จักหมวด "'+(catRaw||'')+'"')}else{
+        o.cat=cat;o.name=g.name||'';const pn=num(g.price||'');o.price=isNaN(pn)?g.price:pn;
+        const spec={};PM_F[cat].forEach(f=>{spec[f.k]=convert(f,g[f.k]===undefined?'':g[f.k])});
+        Object.keys(spec).forEach(k=>{if(spec[k]===undefined)delete spec[k]});
+        o.spec=spec;
+        if(g.cond&&!['new','ใหม่','มือหนึ่ง'].includes(lc(g.cond)))errs.push('ระบบรับเฉพาะสินค้ามือหนึ่ง (ช่องสภาพต้องว่างหรือเป็น มือหนึ่ง)');
+        if(g.b)o.b=g.b;
+        if(g.n)o.n=g.n;if(g.pro)o.pro=g.pro;if(g.con)o.con=g.con;
+        if(g.pu)o.pu=convPu(g.pu);
+        if(g.shop)o.shop=g.shop;if(g.url)o.url=g.url;
+        if(g.shop||g.url)o.priceDate=g.date||pmToday();
+        PM_SPECKEYS.forEach(k=>{if(g[k]!==undefined&&!PM_F[cat].some(f=>f.k===k)&&!COMMON.includes(k))errs.push('คอลัมน์ "'+k+'" ไม่ใช่ช่องของหมวดนี้ (ระบบไม่ใช้ค่านี้)')});
+        pvCheck(o,seen).forEach(e=>errs.push(e));
+      }
+      const bad=errs.filter(e=>!e.startsWith('คอลัมน์ "'));
+      if(!bad.length&&o.name)seen.add(o.name);
+      out.push({row:ri+1,name:g.name||'(ไม่มีชื่อ)',cat,ok:!bad.length,errs,o,doc:bad.length?null:{id:pmId('p_',o.name),data:o}});
+    });
+    return{rows:out,unknown};
+  }
+  function pricesFromText(text){
+    const t=parseTable(text),seen=names(),dup=new Set(),out=[];
+    t.forEach((r,ri)=>{
+      const name=r[0]||'',pn=num(r[1]||''),shop=(r[2]||'').trim(),url=(r[3]||'').trim(),errs=[];
+      if(ri===0&&isNaN(pn))return;
+      if(!seen.has(name))errs.push('ไม่พบสินค้าชื่อนี้ในระบบ (ต้องตรงทุกตัวอักษร)');
+      if(!(pn>=300&&pn<=500000))errs.push('ราคาต้องเป็นตัวเลข 300 ถึง 500000');
+      if(dup.has(name))errs.push('ชื่อนี้ซ้ำในรายการที่วาง');
+      if((shop||url)&&!(shop&&/^https:\/\/\S+$/.test(url)))errs.push('ถ้าระบุร้านต้องมีทั้งชื่อร้านและลิงก์ https://');
+      const o={type:'edit',name,price:pn};if(shop&&url){o.shop=shop;o.url=url}o.priceDate=pmToday();
+      if(!errs.length)dup.add(name);
+      out.push({row:out.length+1,name:name||'(ไม่มีชื่อ)',ok:!errs.length,errs,o,doc:errs.length?null:{id:pmId('o_',name),data:o}});
+    });
+    return{rows:out};
+  }
+  function hideFromText(text){
+    const seen=names(),dup=new Set(),out=[];
+    String(text).split(/\r?\n/).map(x=>x.trim()).filter(Boolean).forEach((name,i)=>{
+      const errs=[];if(!seen.has(name))errs.push('ไม่พบสินค้าชื่อนี้ในระบบ (ต้องตรงทุกตัวอักษร)');if(dup.has(name))errs.push('ชื่อนี้ซ้ำในรายการที่วาง');
+      if(!errs.length)dup.add(name);
+      out.push({row:i+1,name,ok:!errs.length,errs,o:{type:'edit',name,hide:true},doc:errs.length?null:{id:pmId('o_',name),data:{type:'edit',name,hide:true}}});
+    });
+    return{rows:out};
+  }
+  const BULK={};
+  function renderPreview(key,res){
+    BULK[key]=res;const box=$(key+'Prev');
+    if(res.error){box.innerHTML='<div class="pmmsg bad">'+pmEsc(res.error)+'</div>';return}
+    const ok=res.rows.filter(r=>r.ok).length,bad=res.rows.length-ok;
+    box.innerHTML='<div class="pmmsg '+(bad?'bad':'good')+'"><b>ผ่าน '+ok+' รายการ</b> · ไม่ผ่าน '+bad+' รายการ'+(bad?' (บันทึกเฉพาะที่ผ่านได้ รายการที่ไม่ผ่านแก้แล้ววางใหม่)':'')+(res.unknown&&res.unknown.length?'<br>คอลัมน์ที่ระบบไม่รู้จักและข้ามไป: '+res.unknown.map(pmEsc).join(', '):'')+'</div>'
+      +'<div class="pmprev">'+res.rows.map(r=>'<div class="pmprow '+(r.ok?'ok':'no')+'">'+(r.ok?'✓':'✗')+' <b>แถว '+r.row+'</b> '+pmEsc(r.name)+(r.cat?' <span class="muted">('+pmEsc(PM_CATS[r.cat])+(r.o&&r.o.price?' · '+Number(r.o.price).toLocaleString('th-TH')+' บาท':'')+')</span>':(r.o&&r.o.price?' <span class="muted">('+Number(r.o.price).toLocaleString('th-TH')+' บาท)</span>':''))+(r.errs.length?'<ul>'+r.errs.map(e=>'<li>'+pmEsc(e)+'</li>').join('')+'</ul>':'')+'</div>').join('')+'</div>'
+      +(ok?'<button class="primary big" data-pm-bulksave="'+key+'">บันทึก '+ok+' รายการที่ผ่าน</button>':'');
+  }
+  function bulkBlock(key,title,help,ph){
+    return '<div class="pmbulk"><h3>'+title+'</h3><p class="muted">'+help+'</p><textarea id="'+key+'" rows="7" spellcheck="false" placeholder="'+pmEsc(ph)+'"></textarea><div class="actions"><button data-pm-bulkcheck="'+key+'">🔍 ตรวจสอบก่อนบันทึก</button><button data-pm-bulkclear="'+key+'">ล้าง</button></div><div id="'+key+'Prev"></div></div>';
+  }
+  function tplText(cat){
+    const cats=cat==='all'?Object.keys(PM_F):[cat];
+    const keys=cat==='all'?PM_SPECKEYS:PM_F[cat].map(f=>f.k);
+    const head=['cat','name','price',...keys,'pu','shop','url'];
+    const rows=cats.map(c=>{const e=PM_EX[c];return [c,e.name,e.price,...keys.map(k=>PM_F[c].some(f=>f.k===k)&&e[k]!==undefined?e[k]:''),e.pu||'','','']});
+    return [head].concat(rows).map(r=>r.join('\t')).join('\n');
+  }
+  function legend(cat){
+    const cats=cat==='all'?Object.keys(PM_F):[cat];
+    return cats.map(c=>'<div style="margin:6px 0"><b>'+pmEsc(PM_CATS[c])+' (cat = '+c+')</b>: '+PM_F[c].map(f=>'<code>'+f.k+'</code> '+pmEsc(f.l)).join(' · ')+'</div>').join('');
+  }
+  function initBulk(){
+    $('pmBulk').innerHTML='<p class="muted">วางข้อมูลที่คัดลอกมาจาก Excel หรือ Google Sheets ได้เลย (แถวแรกเป็นหัวคอลัมน์) ระบบจะตรวจทุกแถวให้ก่อน แล้วบันทึกเฉพาะที่ผ่าน</p>'
+     +'<div class="pmrow"><label for="pmTplCat">แม่แบบหัวคอลัมน์และตัวอย่าง</label><div class="actions"><select id="pmTplCat"><option value="all">ทุกหมวดรวมกัน</option>'+Object.keys(PM_F).map(c=>'<option value="'+c+'">'+PM_CATS[c]+'</option>').join('')+'</select><button id="pmTplBtn">ใส่แม่แบบในช่องเพิ่มสินค้า</button></div></div>'
+     +'<details><summary>ความหมายของแต่ละคอลัมน์</summary><div id="pmLegend" class="muted" style="font-size:.88rem"></div><p class="muted" style="font-size:.85rem">คอลัมน์ทั่วไป: <code>cat</code> หมวด · <code>name</code> ชื่อ · <code>price</code> ราคา · <code>pu</code> เหมาะกับงาน (เช่น wpn หรือ เกม|ทำงาน ใช้กับโน้ตบุ๊กเป็นหลัก) · <code>shop</code> ร้าน · <code>url</code> ลิงก์หน้าสินค้า · ค่าที่เป็นรายการ (เช่น ATX|mATX) คั่นด้วย | หรือ , · ระบบรับเฉพาะสินค้ามือหนึ่ง</p></details>'
+     +bulkBlock('pmBulkAdd','➕ เพิ่มสินค้าใหม่หลายรายการ','ใช้แม่แบบด้านบนเป็นตัวอย่าง ถ้าวางหลายหมวดในครั้งเดียวให้ใช้หัวคอลัมน์ของ "ทุกหมวดรวมกัน" และเว้นช่องที่ไม่เกี่ยวว่างไว้','cat\tname\tprice\t...')
+     +bulkBlock('pmBulkPrice','✏️ แก้ราคาหลายรายการ','บรรทัดละ 1 สินค้า เรียงเป็นคอลัมน์: ชื่อสินค้า (ต้องตรงกับในระบบ) · ราคา · ชื่อร้าน (ไม่บังคับ) · ลิงก์ https:// (ไม่บังคับ) คัดลอกจากชีตมาวางได้','AMD Ryzen 5 5600\t4890\tJIB\thttps://...')
+     +bulkBlock('pmBulkHide','🙈 ซ่อนหลายรายการ','บรรทัดละ 1 ชื่อสินค้า (ต้องตรงกับในระบบ)','GeForce RTX 4060 8GB');
+    $('pmLegend').innerHTML=legend('all');
+    $('pmTplBtn').addEventListener('click',()=>{const c=$('pmTplCat').value;$('pmBulkAdd').value=tplText(c);$('pmLegend').innerHTML=legend(c)});
+    $('pmTplCat').addEventListener('change',()=>{$('pmLegend').innerHTML=legend($('pmTplCat').value)});
+    $('pmBulk').addEventListener('click',async e=>{
+      const chk=e.target.closest('[data-pm-bulkcheck]'),clr=e.target.closest('[data-pm-bulkclear]'),sv=e.target.closest('[data-pm-bulksave]');
+      if(chk){const k=chk.dataset.pmBulkcheck,v=$(k).value;
+        if(!v.trim()){renderPreview(k,{error:'ยังไม่ได้วางข้อมูล',rows:[]});return}
+        renderPreview(k,k==='pmBulkAdd'?productsFromTable(v):k==='pmBulkPrice'?pricesFromText(v):hideFromText(v))}
+      if(clr){const k=clr.dataset.pmBulkclear;$(k).value='';$(k+'Prev').innerHTML='';BULK[k]=null}
+      if(sv){const k=sv.dataset.pmBulksave,res=BULK[k];if(!res)return;
+        const list=res.rows.filter(r=>r.ok&&r.doc).map(r=>r.doc);if(!list.length)return;
+        sv.disabled=true;
+        try{await api.saveMany(list);$(k+'Prev').innerHTML='<div class="pmmsg good">บันทึกแล้ว '+list.length+' รายการ (ลูกค้าจะเห็นเมื่อเปิดหน้าเว็บใหม่ ภายในประมาณ 10 นาที)</div>';$(k).value='';BULK[k]=null}
+        catch(err){sv.disabled=false;$(k+'Prev').insertAdjacentHTML('afterbegin','<div class="pmmsg bad">บันทึกไม่สำเร็จ ตรวจว่าวางกฎ firestore.rules ตัวใหม่ใน Firebase แล้ว</div>')}}
+    });
+  }
+  function tab(n){['pmAdd','pmEdit','pmBulk','pmListWrap'].forEach(x=>$(x).classList.toggle('hidden',x!==n));document.querySelectorAll('[data-pm-tab]').forEach(b=>b.classList.toggle('on',b.dataset.pmTab===n))}
+  return{
+    init(a){
+      if(api){api=a;return}api=a;
+      $('pmCat').innerHTML=Object.keys(PM_F).map(c=>'<option value="'+c+'">'+PM_CATS[c]+'</option>').join('');
+      $('pmCat').addEventListener('change',renderFields);renderFields();fillBuiltin();
+      $('pmDate').value=pmToday();$('pmEDate').value=pmToday();
+      $('pmSave').addEventListener('click',saveNew);$('pmESave').addEventListener('click',saveEdit);
+      document.querySelectorAll('[data-pm-tab]').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.pmTab)));
+      $('pmList').addEventListener('click',async e=>{
+        const del=e.target.closest('[data-pm-del]'),pr=e.target.closest('[data-pm-price]');
+        if(del){const d=docs.find(x=>x.id===del.dataset.pmDel);if(!d||!confirm((d.type==='edit'?'ยกเลิกการแก้ไข ':'ลบสินค้า ')+d.name+' ?'))return;try{await api.remove(d.id)}catch(err){alert('ลบไม่สำเร็จ')}}
+        if(pr){const d=docs.find(x=>x.id===pr.dataset.pmPrice);if(!d)return;const v=Number(prompt('ราคาใหม่ของ '+d.name+' (บาท)',d.price));if(!(v>=300&&v<=500000))return;const c=Object.assign({},d);delete c.id;delete c.updated;c.price=v;c.priceDate=pmToday();try{await api.save(d.id,c)}catch(err){alert('บันทึกไม่สำเร็จ')}}
+      });
+      initBulk();
+      tab('pmAdd');
+    },
+    setList(l){docs=l||[];renderList()},
+    _t:{parseTable,productsFromTable,pricesFromText,hideFromText,tplText}
+  };
+})();
+
+
+</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,query,orderBy,limit,onSnapshot,deleteDoc,doc,getDocs,writeBatch,setDoc,serverTimestamp,where} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {firebaseConfig} from "./firebase-config.js";
+window.__PCB_ADMIN_OK=true;
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const baht=n=>Number(n||0).toLocaleString('th-TH')+' บาท';
+const PUR={gaming:'เล่นเกม',work:'ทำงานทั่วไปและเรียน',programming:'เขียนโปรแกรม',video:'ตัดต่อวิดีโอและสร้างคอนเทนต์',graphic3d:'งานกราฟิกและ 3D',general:'ใช้งานทั่วไป'};
+const CONDTX={new:'มือหนึ่ง',used:'มือสอง',either:'ให้ระบบเลือกตามความคุ้มค่า'};
+const DEV={desktop:'🖥️ คอมตั้งโต๊ะ',laptop:'💻 โน้ตบุ๊ก'};
+
+let AC=null,TT=null,unseen=0;const baseTitle=document.title;
+function chime(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+  const master=AC.createGain();master.gain.value=1;const comp=AC.createDynamicsCompressor();master.connect(comp);comp.connect(AC.destination);
+  const t0=AC.currentTime;
+  [0,.9].forEach(off=>[[880,0],[1108.7,.18],[1318.5,.36],[1760,.54]].forEach(a=>{
+    const o=AC.createOscillator(),g=AC.createGain(),t=t0+off+a[1];o.type='square';o.frequency.value=a[0];
+    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(.9,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.34);
+    o.connect(g);g.connect(master);o.start(t);o.stop(t+.36)}))}catch(e){}}
+let THV=null;
+function pickVoice(){try{THV=(speechSynthesis.getVoices()||[]).find(v=>/^th/i.test(v.lang))||null}catch(e){THV=null}return THV}
+try{if(window.speechSynthesis){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}}catch(e){}
+function speak(m){try{if(!window.speechSynthesis)return;speechSynthesis.cancel();pickVoice();
+  [1,2].forEach(()=>{const u=new SpeechSynthesisUtterance(m);u.lang='th-TH';u.volume=1;u.rate=.95;u.pitch=1;if(THV)u.voice=THV;speechSynthesis.speak(u)})}catch(e){}}
+function buzz(){try{if(navigator.vibrate)navigator.vibrate([400,200,400,200,400])}catch(e){}}
+/* ปลดล็อกเสียงด้วยการแตะครั้งแรก (เบราว์เซอร์บังคับให้มีการแตะก่อนถึงจะเล่นเสียงได้) */
+function unlockAudio(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+  if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}}catch(e){}}
+document.addEventListener('click',unlockAudio);document.addEventListener('touchstart',unlockAudio,{passive:true});
+function toast(ic,tx){$('toastIc').textContent=ic;$('toastTx').textContent=tx;$('toast').classList.add('show');clearTimeout(TT);TT=setTimeout(()=>$('toast').classList.remove('show'),9000)}
+function notifyNew(x){
+  const rev=x.rev>0;
+  const msg=(rev?'แก้ไขสเปก: ':'จัดสเปกเสร็จ: ')+x.name+' · '+baht(x.total);
+  toast(rev?'✏️':'🔔',msg);
+  if($('soundToggle').checked){chime();buzz();setTimeout(()=>speak((rev?'มีการแก้ไขสเปก ':'มีลูกค้าจัดสเปกเสร็จ ')+x.name+' งบ '+Math.round(x.total)+' บาท'),1900)}
+  if(document.hidden){unseen++;document.title='('+unseen+') '+baseTitle}
+  try{if('Notification' in window&&Notification.permission==='granted')new Notification(rev?'แก้ไขสเปก':'มีคนจัดสเปกเสร็จ',{body:msg,requireInteraction:true,vibrate:[400,200,400]})}catch(e){}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){unseen=0;document.title=baseTitle}});
+$('notifBtn').addEventListener('click',async()=>{
+  if(!('Notification' in window)){toast('⚠️','เบราว์เซอร์นี้ไม่รองรับการแจ้งเตือน');return}
+  const p=await Notification.requestPermission();toast(p==='granted'?'✅':'⚠️',p==='granted'?'เปิดแจ้งเตือนบนเบราว์เซอร์แล้ว':'ยังไม่ได้อนุญาตการแจ้งเตือน')});
+$('testBtn').addEventListener('click',()=>{unlockAudio();chime();buzz();setTimeout(()=>speak('ทดสอบเสียง มีลูกค้าจัดสเปกเสร็จ'),1900);
+  pickVoice();toast('🔊',THV?'ทดสอบเสียงแล้ว (พบเสียงภาษาไทย: '+THV.name+')':'ทดสอบเสียงแล้ว แต่ไม่พบเสียงพูดภาษาไทยในเครื่อง ถ้าไม่มีเสียงอ่าน ดูวิธีติดตั้งเสียงไทยที่ผมแนะนำ')});
+$('themeButton').addEventListener('click',()=>document.body.classList.toggle('light'));
+
+if(!firebaseConfig||!firebaseConfig.projectId||/ใส่/.test(firebaseConfig.projectId)){
+  $('loginMsg').textContent='ยังไม่ได้ตั้งค่า firebase-config.js';
+  $('inBtn').disabled=true;
+}else{
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+let unsubP=null,dirty=false,aggTimer=null;
+let DOCS=[],ready=false,unsub=null,unsubB=null,BLK=new Map(),STATS=new Map(),freshIds=new Set();const NOTI=new Map(),DN=new Map();
+
+function login(){
+  $('loginMsg').textContent='';
+  signInWithEmailAndPassword(auth,$('em').value.trim(),$('pw').value).then(()=>{$('pw').value=''}).catch(e=>{
+    $('pw').value='';
+    $('loginMsg').textContent=/too-many/.test(e.code)?'ใส่ผิดหลายครั้ง กรุณารอสักครู่แล้วลองใหม่':'อีเมลหรือรหัสผ่านไม่ถูกต้อง'});
+}
+$('inBtn').addEventListener('click',login);
+$('pw').addEventListener('keydown',e=>{if(e.key==='Enter')login()});
+$('em').addEventListener('keydown',e=>{if(e.key==='Enter')$('pw').focus()});
+$('outBtn').addEventListener('click',()=>signOut(auth));
+
+onAuthStateChanged(auth,u=>{
+  if(unsub){unsub();unsub=null}
+  if(unsubB){unsubB();unsubB=null}
+  if(unsubP){unsubP();unsubP=null}
+  ready=false;DOCS=[];BLK=new Map();
+  $('loginBox').classList.toggle('hidden',!!u);
+  $('dash').classList.toggle('hidden',!u);
+  $('hdrTools').classList.toggle('hidden',!u);
+  if(!u)return;
+  const strip=d=>{const c=Object.assign({},d);delete c.id;delete c.updated;return c};
+  PM.init({
+    save:async(id,d)=>{dirty=true;await setDoc(doc(db,'products',id),Object.assign({},d,{updated:serverTimestamp()}))},
+    saveMany:async items=>{dirty=true;for(let i=0;i<items.length;i+=400){const b=writeBatch(db);items.slice(i,i+400).forEach(x=>b.set(doc(db,'products',x.id),Object.assign({},x.data,{updated:serverTimestamp()})));await b.commit()}},
+    remove:async id=>{dirty=true;await deleteDoc(doc(db,'products',id))}
+  });
+  unsubP=onSnapshot(collection(db,'products'),s=>{
+    const list=s.docs.map(d=>Object.assign({id:d.id},d.data()));PM.setList(list);
+    if(dirty){clearTimeout(aggTimer);aggTimer=setTimeout(()=>{dirty=false;setDoc(doc(db,'public','addons'),{items:list.map(strip),updated:serverTimestamp()}).catch(()=>{})},1200)}
+  },()=>{});
+  unsubB=onSnapshot(collection(db,'blocked'),s=>{BLK=new Map(s.docs.map(d=>[d.id,d.data()]));render()},()=>{});
+  const q=query(collection(db,'builds'),orderBy('ts','desc'),limit(300));
+  unsub=onSnapshot(q,snap=>{
+    const first=!ready;
+    snap.docChanges().forEach(c=>{if(c.type==='added'&&!first){const d=c.doc.data(),sg=sigOf(d),now=Date.now();freshIds.add(c.doc.id);
+      if(d.did){const ar=(DN.get(d.did)||[]).filter(t=>now-t<60000);ar.push(now);DN.set(d.did,ar);
+        if(ar.length>3){if(ar.length===4)toast('⚠️','เครื่อง '+(d.dev||String(d.did).slice(0,8))+' ส่งถี่ผิดปกติ ปิดเสียงแจ้งเตือนของเครื่องนี้ชั่วคราว (ดูปุ่มบล็อกด้านล่าง)');return}}
+      if(!(d.rev>0)&&NOTI.has(sg)&&now-NOTI.get(sg)<300000)return; /* ข้อมูลเหมือนเดิมภายใน 5 นาที ไม่เด้งซ้ำ */
+      if(!(d.rev>0))NOTI.set(sg,now);notifyNew(d)}});
+    ready=true;
+    DOCS=snap.docs.map(d=>Object.assign({_id:d.id},d.data(),{_t:d.data().ts&&d.data().ts.toMillis?d.data().ts.toMillis():Date.now()}));
+    $('live').textContent='🟢 เชื่อมต่อแล้ว · อัปเดตอัตโนมัติ (เปิดหน้านี้ค้างไว้เพื่อรับแจ้งเตือน)';
+    render();
+  },err=>{
+    $('live').textContent='🔴 อ่านข้อมูลไม่ได้';
+    toast('⚠️','อ่านข้อมูลไม่ได้ — ตรวจว่าอีเมลนี้ตรงกับที่ตั้งไว้ใน firestore.rules');
+  });
+});
+
+const sigOf=d=>[d.name,d.device,d.budget,d.pur,d.cond].join('|');
+/* รวมรายการ rid เดียวกัน และรายการที่ข้อมูลเหมือนกันภายใน 5 นาที (กันกดรัว) เหลือฉบับล่าสุด */
+function grouped(){
+  const gs=[];
+  DOCS.slice().sort((a,b)=>a._t-b._t).forEach(d=>{
+    const s=sigOf(d);
+    let g=gs.find(x=>x.rid===d.rid)||gs.find(x=>x.sig===s&&Math.abs(d._t-x.latest._t)<300000);
+    if(!g){gs.push({rid:d.rid,sig:s,latest:d,ids:[d._id],n:1})}
+    else{g.ids.push(d._id);g.n++;if(d._t>=g.latest._t)g.latest=d}
+  });
+  return gs.sort((a,b)=>b.latest._t-a.latest._t);
+}
+function devStats(){
+  const m=new Map();
+  DOCS.forEach(d=>{if(!d.did)return;let e=m.get(d.did);if(!e){e={did:d.did,dev:d.dev||'',name:d.name,last:0,times:[]};m.set(d.did,e)}
+    e.times.push(d._t);if(d._t>=e.last){e.last=d._t;e.name=d.name;e.dev=d.dev||e.dev}});
+  m.forEach(e=>{e.times.sort((x,y)=>x-y);e.spam=false;for(let i=4;i<e.times.length;i++){if(e.times[i]-e.times[i-4]<600000){e.spam=true;break}}});
+  return m;
+}
+function devLine(x){
+  if(!x.dev&&!x.did)return'';
+  const st=STATS.get(x.did);
+  return '<p class="muted">📱 '+esc(x.dev||'ไม่ทราบรุ่น')+(x.did?' · 🆔 '+esc(String(x.did).slice(0,8)):'')+(st&&st.times.length>1?' · ส่งมา '+st.times.length+' รายการ':'')+(st&&st.spam?' · <b style="color:#f87171">⚠️ ส่งถี่ผิดปกติ</b>':'')+'</p>';
+}
+function renderSide(){
+  STATS=devStats();
+  const sp=[...STATS.values()].filter(e=>e.spam&&!BLK.has(e.did));
+  let h='';
+  if(sp.length)h+='<div class="panel"><h3>⚠️ ตรวจพบเครื่องที่ส่งถี่ผิดปกติ</h3><p class="muted">ส่งตั้งแต่ 5 รายการขึ้นไปภายใน 10 นาที</p>'+sp.map(e=>'<div class="rec"><strong>📱 '+esc(e.dev||'ไม่ทราบรุ่น')+'</strong><p class="muted">🆔 '+esc(e.did.slice(0,8))+' · ส่งมา '+e.times.length+' รายการ · ชื่อล่าสุดที่กรอก: '+esc(e.name)+'</p><div class="actions"><button data-block="'+esc(e.did)+'">🚫 บล็อก</button><button class="danger" data-blockwipe="'+esc(e.did)+'">🚫 บล็อกและลบข้อมูลของเครื่องนี้</button></div></div>').join('')+'</div>';
+  if(BLK.size)h+='<div class="panel"><h3>🚫 เครื่องที่บล็อกไว้ ('+BLK.size+')</h3>'+[...BLK].map(([id,b])=>'<div class="rec"><strong>📱 '+esc(b.dev||'ไม่ทราบรุ่น')+'</strong><p class="muted">🆔 '+esc(id.slice(0,8))+(b.name?' · ชื่อที่เคยกรอก: '+esc(b.name):'')+'</p><div class="actions"><button data-unblock="'+esc(id)+'">ปลดบล็อก</button></div></div>').join('')+'</div>';
+  $('sideBox').innerHTML=h;
+}
+$('dash').addEventListener('click',async e=>{
+  const t=e.target.closest&&e.target.closest('button');if(!t)return;
+  const b=t.dataset.block,w=t.dataset.blockwipe,u=t.dataset.unblock;
+  if(!(b||w||u))return;
+  try{
+    if(b||w){
+      const did=b||w,s=STATS.get(did)||{};
+      if(!confirm((w?'บล็อกเครื่องนี้และลบข้อมูลทั้งหมดของเครื่องนี้?':'บล็อกเครื่องนี้?')+'\nเครื่อง: '+(s.dev||did.slice(0,8))))return;
+      await setDoc(doc(db,'blocked',did),{dev:s.dev||'',name:s.name||'',at:serverTimestamp()});
+      if(w){for(;;){const q=await getDocs(query(collection(db,'builds'),where('did','==',did),limit(400)));if(q.empty)break;const bt=writeBatch(db);q.docs.forEach(d=>bt.delete(d.ref));await bt.commit()}}
+      toast('🚫','บล็อกเครื่องนี้แล้ว เครื่องนี้ส่งข้อมูลเข้ามาอีกไม่ได้');
+    }else{await deleteDoc(doc(db,'blocked',u));toast('✅','ปลดบล็อกแล้ว')}
+  }catch(err){toast('⚠️','ทำรายการไม่สำเร็จ ตรวจว่าวางกฎ firestore.rules ตัวใหม่ใน Firebase แล้ว')}
+});
+function card(g){
+  const x=g.latest,fresh=g.ids.some(i=>freshIds.has(i));
+  return '<div class="rec'+(fresh?' fresh':'')+'"><div class="rec-h"><div><strong>'+esc(x.name)+'</strong>'+(fresh?'<span class="badge-new">ใหม่</span>':'')
+  +'<div class="chips-sum"><span class="chip">🕒 '+esc(new Date(x._t).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'}))+'</span>'+(g.n>1?'<span class="chip">✏️ แก้ไข '+(g.n-1)+' ครั้ง</span>':'')+'</div></div><div class="price">'+baht(x.total)+'</div></div>'
+  +'<p class="muted">'+(DEV[x.device]||'')+' · งบ '+baht(x.budget)+' · '+esc(PUR[x.pur]||x.pur)+(x.device==='desktop'?' · '+esc(CONDTX[x.cond]||''):'')+'</p>'
+  +'<details'+(fresh?' open':'')+'><summary>ดูรายการที่จัดให้</summary><ul>'+(x.items||[]).map(i=>'<li>'+esc(i.l)+': '+esc(i.n)+(i.u?' [มือสอง]':'')+' — '+baht(i.p)+'</li>').join('')+'</ul>'+(x.cool?'<p>❄️ ระบายความร้อน: ต้องใช้ '+esc(x.cool)+'</p>':'')+'</details>'
+  +devLine(x)+'<div class="actions"><button class="danger" data-del="'+esc(g.ids.join(','))+'">🗑️ ลบ</button>'+(x.did&&!BLK.has(x.did)?'<button data-block="'+esc(x.did)+'">🚫 บล็อกเครื่องนี้</button>':'')+(x.did&&BLK.has(x.did)?'<span class="chip">🚫 บล็อกแล้ว</span>':'')+'</div></div>';
+}
+function render(){renderSide();
+  const q=$('rQ').value.trim().toLowerCase();
+  const all=grouped(),r=all.filter(g=>{const x=g.latest;return !q||x.name.toLowerCase().includes(q)});
+  $('cnt').textContent='('+all.length+' รายการ)';
+  $('recList').innerHTML=r.length?r.map(card).join(''):'<div class="panel muted">ยังไม่มีรายการที่ตรงเงื่อนไข</div>';
+}
+$('rQ').addEventListener('input',render);
+$('recList').addEventListener('click',async e=>{
+  const ids=e.target.dataset.del;if(!ids||!confirm('ลบรายการนี้?'))return;
+  try{for(const id of ids.split(','))await deleteDoc(doc(db,'builds',id))}catch(err){toast('⚠️','ลบไม่สำเร็จ')}
+});
+$('clrBtn').addEventListener('click',async()=>{
+  if(!DOCS.length||!confirm('ลบทั้งหมด '+DOCS.length+' รายการ? ย้อนกลับไม่ได้'))return;
+  try{for(;;){const s=await getDocs(query(collection(db,'builds'),limit(400)));if(s.empty)break;const b=writeBatch(db);s.docs.forEach(d=>b.delete(d.ref));await b.commit()}}catch(err){toast('⚠️','ลบไม่สำเร็จ')}
+});
+$('csvBtn').addEventListener('click',()=>{
+  const c=v=>{let s=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'};
+  const head=['วันที่','ชื่อ','ประเภท','วัตถุประสงค์','สภาพ','งบ','ราคารวม','ชุดระบายความร้อน','รายการ'];
+  const rows=grouped().map(g=>g.latest).map(x=>[new Date(x._t).toLocaleString('th-TH'),x.name,x.device==='laptop'?'โน้ตบุ๊ก':'คอมตั้งโต๊ะ',PUR[x.pur]||x.pur,x.device==='desktop'?CONDTX[x.cond]:'',x.budget,x.total,x.cool,(x.items||[]).map(i=>i.l+': '+i.n+' '+i.p).join(' | ')]);
+  const csv='\ufeff'+[head].concat(rows).map(r=>r.map(c).join(',')).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='pc-builder-records.csv';document.body.appendChild(a);a.click();a.remove();
+});
+}
+</script>
+<script>
+setTimeout(function(){
+  if(window.__PCB_ADMIN_OK)return;
+  var m=document.getElementById('loginMsg'),b=document.getElementById('inBtn');
+  if(m){m.style.color='#ff8a8a';m.textContent='ระบบยังไม่ทำงาน: โหลดไฟล์ firebase-config.js ไม่สำเร็จ ตรวจว่าอัปโหลดไฟล์นี้ไว้โฟลเดอร์เดียวกับ admin.html แล้ว และเปิดจากลิงก์ https://'}
+  if(b)b.disabled=true;
+},3500);
+</script>
+</body>
+</html>
