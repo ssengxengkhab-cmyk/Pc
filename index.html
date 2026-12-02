@@ -512,6 +512,17 @@ function altCard(title,x,budget,primary,n){
   const d=x.total-primary.total,p=x.parts,a=coolAdvice(p);
   return '<div class="product"><h3>'+esc(title)+'</h3><p>'+esc(p.cpu.name)+' + '+esc(p.gpu.spec.none?'กราฟิกในซีพียู':p.gpu.name)+'<br>'+esc(p.ram.name)+' · '+esc(p.ssd.name)+'</p><p class="muted">'+a.ic+' '+esc(a.title)+'</p><p class="price">'+baht(x.total)+' <small class="muted">('+(d>=0?'+':'−')+baht(Math.abs(d))+' เทียบชุดหลัก, '+(x.total<=budget?'เหลือ '+baht(budget-x.total):'เกินงบ '+baht(x.total-budget))+')</small></p><button data-alt="'+n+'">ดูชุดนี้แทน</button></div>';
 }
+/* LINE ID ของร้าน: ไลน์ส่วนตัวใส่ ID ตรงๆ (ไม่มี @) / LINE Official Account ใส่ขึ้นต้นด้วย @ (ถ้าเว้นว่าง ปุ่มไลน์จะไม่แสดง) */
+const SHOP_LINE_ID='pcbuilder';
+/* ลิงก์เพิ่มเพื่อนของไลน์ส่วนตัว (จากคิวอาร์โค้ดของฉัน) ถ้าเว้นว่างจะใช้ ID แทน */
+const SHOP_LINE_URL='https://line.me/ti/p/u-K4PSKRjR';
+const lineBtnHTML=()=>SHOP_LINE_ID?'<button class="primary" id="lineBtn">💬 '+(SHOP_LINE_ID[0]==='@'?'ส่งสเปกนี้ให้ร้านทางไลน์':'คัดลอกสเปกแล้วทักร้านทางไลน์')+'</button>':'';
+function lineSpecText(){
+  const nm=(CUR&&CUR.f&&CUR.f.name)||$('customerName').value.trim()||'ลูกค้า';
+  if(CUR){const a=coolAdvice(CUR.parts);
+    return 'สเปกจากเว็บ (คุณ'+nm+')\n'+KEYS.filter(k=>CUR.parts[k]).map(k=>CAT[k]+': '+CUR.parts[k].name+' '+baht(CUR.parts[k].price)).join('\n')+'\nรวม: '+baht(sumP(CUR.parts))+' (งบ '+baht(CUR.f.budget)+')'+(a?'\nระบายความร้อน: ต้องใช้ '+a.title:'')}
+  if(NBPICK)return 'โน้ตบุ๊กจากเว็บ (คุณ'+nm+')\n'+NBPICK.name+' '+baht(NBPICK.price)+'\nงบ: '+baht(Number($('budget').value)||0);
+  return ''}
 let CUR=null,NBPICK=null;
 function reasonsOf(b,f,left){
   const g=b.gpu.spec.none?null:b.gpu,r=[];
@@ -555,7 +566,7 @@ function recDesktopCore(f){
   if(!decent(pc.parts,f.pur))warn='<div class="notice warning">ชุดนี้ต่ำกว่าเกณฑ์ที่เหมาะสมกับงาน "'+esc(PUR[f.pur][0])+'"'+(cd?' ชุดที่ผ่านเกณฑ์ถูกสุดราคา '+baht(cd.total)+' (เพิ่มงบอีก '+baht(cd.total-f.budget)+')':'')+'</div>';
   return head+'<div class="panel"><h2>ชุดที่แนะนำ'+(cond==='used'?' (มือสอง)':'')+'</h2>'+(note?'<div class="notice">'+esc(note)+'</div>':'')+warn+'<div id="buildBox">'+buildHTML(pc.parts,f.budget)+'</div><h3>เหตุผลที่เลือกชุดนี้</h3><ul>'+reasonsOf(pc.parts,f,left).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'
    +(cond==='used'?'<div class="notice warning">ชิ้นส่วนมือสองต้องตรวจสภาพจริง ถามระยะประกัน และทดสอบก่อนรับสินค้า</div>':'')
-   +'<div class="actions"><button class="primary" id="copyBtn">📋 คัดลอกสเปก</button><button id="editBtn">🛠️ นำไปปรับแต่งต่อ</button><button id="resetBtn">↺ เริ่มเลือกใหม่</button></div><div id="editor" class="hidden"></div></div>'
+   +'<div class="actions"><button class="primary" id="copyBtn">📋 คัดลอกสเปก</button>'+lineBtnHTML()+'<button id="editBtn">🛠️ นำไปปรับแต่งต่อ</button><button id="resetBtn">↺ เริ่มเลือกใหม่</button></div><div id="editor" class="hidden"></div></div>'
    +(alts.length?'<div class="panel"><h2>เปรียบเทียบชุดอื่น</h2><div class="alts" id="altBox" style="margin-top:12px">'+alts.map((a,i)=>altCard(a[0],a[1],f.budget,pc,i)).join('')+'</div></div>':'');
 }
 function recNB(f){NBPICK=null;
@@ -585,7 +596,7 @@ $('recommendButton').addEventListener('click',()=>{
   const f={name:nm,device:$('deviceType').value,budget,pur:$('purpose').value,cond:'new'};
   CUR=null;NBPICK=null;
   const html=f.device==='laptop'?recNB(f):recDesktop(f);
-  $('result').innerHTML=html;
+  $('result').innerHTML=html+(f.device==='laptop'&&NBPICK&&SHOP_LINE_ID?'<div class="panel"><div class="actions" style="margin-top:0">'+lineBtnHTML()+'</div></div>':'');
   showTab('recommendation');$('result').scrollIntoView({behavior:'smooth'});
   if(f.device==='desktop'&&CUR){const a=coolAdvice(CUR.parts),tot=sumP(CUR.parts);saveBuild();
     announce(a.ic,'จัดสเปกเสร็จแล้ว ราคารวม '+baht(tot)+' · ต้องใช้ '+a.title+'','จัดสเปกเสร็จแล้ว ราคารวม '+Math.round(tot)+' บาท '+a.speech)}
@@ -595,6 +606,10 @@ $('result').addEventListener('click',e=>{
   const id=e.target.id;
   if(id==='copyBtn'&&CUR){const a=coolAdvice(CUR.parts),t=KEYS.filter(k=>CUR.parts[k]).map(k=>CAT[k]+': '+CUR.parts[k].name+' '+baht(CUR.parts[k].price)).join('\n')+'\nรวม: '+baht(sumP(CUR.parts))+' (งบ '+baht(CUR.f.budget)+')'+(a?'\nระบายความร้อน: ต้องใช้ '+a.title:'');
     (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{e.target.textContent='คัดลอกแล้ว ✓'},()=>{window.prompt('คัดลอกข้อความนี้',t)})}
+  if(id==='lineBtn'){const t=lineSpecText();if(t&&SHOP_LINE_ID){
+    if(SHOP_LINE_ID[0]==='@'){window.open('https://line.me/R/oaMessage/'+encodeURIComponent(SHOP_LINE_ID)+'/?'+encodeURIComponent(t),'_blank','noopener')}
+    else{const b=e.target,go=()=>window.open(SHOP_LINE_URL||('https://line.me/ti/p/~'+encodeURIComponent(SHOP_LINE_ID)),'_blank','noopener');
+      (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='คัดลอกสเปกแล้ว ✓ กดวางในแชทไลน์ได้เลย';go()},()=>{window.prompt('คัดลอกข้อความนี้ไปวางในแชทไลน์',t);go()})}}}
   if(id==='resetBtn'){$('result').innerHTML='<div class="panel"><h2>เริ่มต้นจัดสเปกของคุณ</h2><p class="muted">กรอกข้อมูลด้านบนแล้วกดปุ่มแนะนำ</p></div>';CUR=null;$('welcomePanel').scrollIntoView({behavior:'smooth'})}
   if(id==='editBtn'&&CUR){const ed=$('editor');ed.classList.toggle('hidden');ed.innerHTML='<h3>ปรับแต่งชิ้นส่วน</h3>'+KEYS.map(k=>'<label for="e-'+k+'">'+CAT[k]+'</label><select id="e-'+k+'" data-k="'+k+'">'+DB.filter(x=>x.cat===k&&(k!=='ssd'||x.spec.t==='NVMe')).map(x=>'<option value="'+x.id+'"'+(x.id===CUR.parts[k].id?' selected':'')+'>'+esc(x.name)+' - '+baht(x.price)+(x.cond==='u'?' (มือสอง)':'')+'</option>').join('')+'</select>').join('')}
   if(e.target.dataset.alt!==undefined&&CUR){CUR.parts=Object.assign({},CUR.alts[+e.target.dataset.alt].parts);$('buildBox').innerHTML=buildHTML(CUR.parts,CUR.f.budget);updBuild();$('buildBox').scrollIntoView({behavior:'smooth'});const a=coolAdvice(CUR.parts);announce(a.ic,'เปลี่ยนชุดแล้ว · ต้องใช้ '+a.title,'เปลี่ยนชุดแล้ว '+a.speech)}
