@@ -11,4 +11,4 @@ export const firebaseConfig = {
 };
 
 // (ไม่บังคับ) ลิงก์ Google Apps Script สำหรับแจ้งเตือนเข้า Telegram ถ้ายังไม่ใช้ปล่อยว่างไว้
-export const telegramRelayUrl = "";
+export const telegramRelayUrl = "https://script.google.com/macros/s/AKfycby6zzrH05nT21lRrxp9A9QLsB6rJatYkNVSbNIf9D73h9N56jEHe5R1UwWCPgQ4THSV/exec";
