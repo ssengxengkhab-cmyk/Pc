@@ -160,7 +160,7 @@ button.danger{background:rgba(251,113,133,.14);border-color:var(--danger);color:
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"><b id="toastIc">🔔</b><span id="toastTx"></span></div>
 <footer><div class="container">
-<p><strong>PC Builder TH</strong> — เครื่องมือช่วยวางแผนงบ ไม่ใช่ร้านค้า</p>
+<p><strong>PC Builder TH</strong> — เครื่องมือช่วยวางแผนงบ ราคาเป็นราคาอ้างอิงเพื่อการศึกษา</p>
 <p id="dbInfo"></p>
 <p>ราคาที่มีป้าย "ตรวจที่ร้าน" คือราคาที่ตรวจจากหน้าสินค้าตามวันที่ระบุ ซึ่งอาจเปลี่ยนแล้ว ส่วนราคาที่เป็น "ประมาณ" ยังไม่ได้ตรวจกับร้าน กรุณาตรวจรุ่น สต็อก และราคาก่อนซื้อ</p>
 <p id="storeLinks"></p>
@@ -409,12 +409,12 @@ window.PCB_ADDON=applyAddons;
 const CC={};
 /* ราคาอัตโนมัติ: โหลด prices.json (GitHub Actions อัปเดตให้ทุกวัน) แล้วทับราคาในโค้ดเฉพาะรายการที่อ่านราคาจากร้านได้ ถ้าไม่มีไฟล์หรือโหลดไม่ได้ จะใช้ราคาเดิมในโค้ด */
 let PRICES_UPDATED=null;
-(function(){try{fetch('prices.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
+window.PCB_PRICES=(function(){try{const ac=new AbortController();setTimeout(()=>ac.abort(),5000);return fetch('prices.json?v='+Date.now(),{cache:'no-store',signal:ac.signal}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j||!Array.isArray(j.items))return;let n=0;
   j.items.forEach(it=>{const x=DB.find(p=>p.name===it.name);if(!x||!(it.price>0))return;
     x.price=Math.round(it.price);x.src={shop:it.shop||'ร้านค้า',url:it.url,d:it.d||null};n++});
   if(n){PRICES_UPDATED=j.updated||null;for(const k in CC)delete CC[k]}
- }).catch(()=>{})}catch(e){}})();
+ }).then(()=>{if(window.PCB_REFRESH)window.PCB_REFRESH()}).catch(()=>{})}catch(e){return Promise.resolve()}})();
 function cands(cond,pur){
   const key=(LOW?'L':'')+cond+pur;if(CC[key])return CC[key];
   const out=[],cpus=pool('cpu',cond),mbs=pool('mb',cond),rams=pool('ram',cond),gpus=pool('gpu',cond),
@@ -571,10 +571,10 @@ function recDesktopCore(f){
 }
 function recNB(f){NBPICK=null;
   const head=sumHead(f,'💻 โน้ตบุ๊ก');
-  const code=PUR[f.pur][1],all=DB.filter(x=>x.cat==='nb'&&(f.cond==='either'||(f.cond==='used')===(x.cond==='u'))),m=all.filter(x=>x.pu.includes(code));
+  const code=PUR[f.pur][1],all=DB.filter(x=>x.cat==='nb'&&(f.cond==='either'||(f.cond==='used')===(x.cond==='u'))),m=all.filter(x=>x.pu.includes(code)&&!(x.src&&x.src.stock));
   if(!all.length)return head+'<div class="panel"><h2>ไม่พบโน้ตบุ๊กมือสองในฐานข้อมูล</h2><p>ยังไม่มีรายการโน้ตบุ๊กมือสองที่ตรวจสอบได้ ลองเลือก "มือหนึ่ง" หรือ "ให้ระบบเลือก" หรือค้นหาที่ร้านค้าด้านล่างเอง</p></div>';
   let inb=m.filter(x=>x.price<=f.budget).sort((a,b)=>b.spec.p-a.spec.p||a.price-b.price),usedNote='';
-  if(!inb.length&&f.cond==='new'){const um=DB.filter(x=>x.cat==='nb'&&x.cond==='u'&&x.pu.includes(code)&&x.price<=f.budget).sort((a,b)=>b.spec.p-a.spec.p||a.price-b.price);if(um.length){inb=um;usedNote='งบนี้ยังไม่มีโน้ตบุ๊กมือหนึ่งที่ตรงงานนี้ จึงแนะนำเป็นมือสอง'}}
+  if(!inb.length&&f.cond==='new'){const um=DB.filter(x=>x.cat==='nb'&&x.cond==='u'&&x.pu.includes(code)&&!(x.src&&x.src.stock)&&x.price<=f.budget).sort((a,b)=>b.spec.p-a.spec.p||a.price-b.price);if(um.length){inb=um;usedNote='งบนี้ยังไม่มีโน้ตบุ๊กมือหนึ่งที่ตรงงานนี้ จึงแนะนำเป็นมือสอง'}}
   const up=m.filter(x=>x.price>f.budget).sort((a,b)=>a.price-b.price)[0];
   const card=(x,tag)=>'<div class="product"><h3>'+esc(tag)+': '+esc(x.name)+'</h3><p>'+esc(x.spec.cpu)+' · '+esc(x.spec.gpu)+' ('+esc(x.spec.gt)+') · RAM '+x.spec.ram+'GB · '+esc(x.spec.ssd)+' · '+esc(x.spec.scr)+'</p><p class="price">'+baht(x.price)+'</p>'+srcHTML(x)+'<p class="success">ข้อดี: '+esc(x.pro)+'</p><p class="warning">ข้อจำกัด: '+esc(x.con)+'</p></div>';
   if(!inb.length)return head+'<div class="panel"><h2 class="error">ไม่มีโน้ตบุ๊กที่ตรงงานนี้ในงบ '+baht(f.budget)+'</h2>'+(up?'<p>รุ่นที่ถูกที่สุดที่ตรงงานนี้ในฐานข้อมูลคือ '+baht(up.price)+' ต้องเพิ่มงบอีก '+baht(up.price-f.budget)+'</p><div class="products">'+card(up,'รุ่นที่ใกล้เคียง')+'</div>':'<p>ไม่พบโน้ตบุ๊กที่ตรงวัตถุประสงค์นี้ในฐานข้อมูลปัจจุบัน</p>')+'</div>';
@@ -640,7 +640,7 @@ function updBuild(){if(!CUR||!CUR.rid)return;CUR.rev=(CUR.rev||0)+1;LAST.rev=CUR
 /* ===== ค้นหาสินค้า ===== */
 $('fCat').innerHTML='<option value="all">ทุกหมวด</option>'+Object.keys(CAT).map(k=>'<option value="'+k+'">'+CAT[k]+'</option>').join('');
 $('fPur').innerHTML='<option value="all">ทุกการใช้งาน</option>'+Object.keys(PUR).map(k=>'<option value="'+PUR[k][1]+'">'+PUR[k][0]+'</option>').join('');
-function brands(){const c=$('fCat').value,s=[...new Set(DB.filter(x=>c==='all'||x.cat===c).map(x=>x.b))].sort();$('fBrand').innerHTML='<option value="all">ทุกยี่ห้อ</option>'+s.map(b=>'<option>'+esc(b)+'</option>').join('')}
+function brands(){const c=$('fCat').value,s=[...new Set(DB.filter(x=>x.cat!=='_hidden'&&(c==='all'||x.cat===c)).map(x=>x.b))].sort();$('fBrand').innerHTML='<option value="all">ทุกยี่ห้อ</option>'+s.map(b=>'<option>'+esc(b)+'</option>').join('')}
 function specText(x){const s=x.spec;switch(x.cat){
   case'cpu':return s.s+' · ~'+s.w+'W · '+(s.ig?'มีกราฟิกในตัว':'ไม่มีกราฟิกในตัว')+(s.bx?' · แถมพัดลม':' · ไม่แถมพัดลม')+' · ต้องใช้ '+CT[s.ct].n;
   case'mb':return s.s+' · '+s.m+' · '+s.f;case'ram':return s.m+' '+s.gb+'GB';
@@ -649,20 +649,45 @@ function specText(x){const s=x.spec;switch(x.cat){
   case'cs':return 'รองรับ '+s.f.join('/')+' · การ์ดจอยาวสุด '+s.l+'mm · หม้อน้ำ '+s.r+'mm';
   case'cl':return 'รับความร้อน ~'+s.cw+'W'+(s.r?' · หม้อน้ำ '+s.r+'mm':'');
   case'pc':return s.txt;case'nb':return s.cpu+' · '+s.gpu+' ('+s.gt+') · RAM '+s.ram+'GB · '+s.ssd+' · '+s.scr}return''}
+/* ===== ค้นหาแบบไม่ต้องพิมพ์ตรงเป๊ะ ===== */
+const ALIAS={'การ์ดจอ':'gpu','ซีพียู':'cpu','เมนบอร์ด':'mb','แรม':'ram','โน้ตบุ๊ก':'nb','โน๊ตบุ๊ค':'nb','โน้ตบุ๊ค':'nb','พาวเวอร์':'psu','เคส':'cs','พัดลม':'cl'};
+const norm=t=>String(t).toLowerCase().replace(/[\s\-_/()]+/g,'');
+function near(w,t){ /* คำ w อยู่ใน t โดยผิดได้ 1 ตัวอักษร (เฉพาะคำยาว 4 ตัวขึ้นไปที่ไม่มีตัวเลข) */
+  if(w.length<4||/\d/.test(w))return false;
+  let prev=new Array(t.length+1).fill(0),before=null;
+  for(let i=1;i<=w.length;i++){const cur=[i];for(let j=1;j<=t.length;j++){let v=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(w[i-1]===t[j-1]?0:1));if(before&&j>1&&w[i-1]===t[j-2]&&w[i-2]===t[j-1])v=Math.min(v,before[j-2]+1);cur[j]=v}before=prev;prev=cur}
+  return Math.min(...prev)<=1}
+function matchScore(x,q){
+  const words=String(q).toLowerCase().trim().split(/\s+/).filter(Boolean),name=norm(x.name),all=norm(x.name+' '+x.b);let sc=0;
+  for(const w0 of words){const w=norm(w0);if(!w)continue;
+    if(ALIAS[w0]){if(x.cat!==ALIAS[w0])return 0;sc+=2}
+    else if(all.includes(w))sc+=3;
+    else if(near(w,all))sc+=1;
+    else return 0}
+  return sc+(name.includes(norm(q))?5:0)||1}
+function suggest(){
+  const k=$('fKey').value.trim(),box=$('suggest'),c=$('fCat').value;
+  const r=k?DB.filter(x=>x.cat!=='_hidden'&&!x.spec.none&&(c==='all'||x.cat===c)).map(x=>[matchScore(x,k),x]).filter(a=>a[0]).sort((a,b)=>b[0]-a[0]||a[1].name.length-b[1].name.length).slice(0,6):[];
+  box.innerHTML=r.map(a=>'<button type="button" data-n="'+esc(a[1].name)+'" style="display:block;width:100%;text-align:left;margin-top:4px">'+ICN[a[1].cat]+' '+esc(a[1].name)+' · '+baht(a[1].price)+'</button>').join('')}
 function search(){
   const c=$('fCat').value,b=$('fBrand').value,k=$('fKey').value.trim().toLowerCase(),pu=$('fPur').value,mn=Number($('fMin').value)||0,mx=Number($('fMax').value)||Infinity;
-  const r=DB.filter(x=>(c==='all'||x.cat===c)&&(b==='all'||x.b===b)&&(!k||x.name.toLowerCase().includes(k))&&(pu==='all'||x.pu.includes(pu))&&x.price>=mn&&x.price<=mx&&!x.spec.none).sort((a,b)=>$('fSort').value==='asc'?a.price-b.price:b.price-a.price);
+  const r=DB.filter(x=>x.cat!=='_hidden'&&(c==='all'||x.cat===c)&&(b==='all'||x.b===b)&&(!k||matchScore(x,k))&&(pu==='all'||x.pu.includes(pu))&&x.price>=mn&&x.price<=mx&&!x.spec.none).sort((a,b)=>$('fSort').value==='asc'?a.price-b.price:b.price-a.price);
   $('count').textContent='พบ '+r.length+' รายการในฐานข้อมูลปัจจุบัน';
   $('productResults').innerHTML=r.length?r.map(x=>'<div class="product"><h3>'+ICN[x.cat]+' '+esc(x.name)+'</h3><p class="muted">'+esc(CAT[x.cat])+' · '+(x.cond==='u'?'มือสอง':'มือหนึ่ง')+' · '+esc(specText(x))+'</p><p class="price">'+baht(x.price)+'</p>'+srcHTML(x)+(x.n?'<small>'+esc(x.n)+'</small>':'')+'</div>').join(''):'<div class="panel">ไม่พบสินค้าตรงเงื่อนไขในฐานข้อมูลปัจจุบัน ลองปรับตัวกรอง</div>';
 }
 $('fCat').addEventListener('change',()=>{brands();search()});
 ['fBrand','fPur','fSort'].forEach(i=>$(i).addEventListener('change',search));
 ['fKey','fMin','fMax'].forEach(i=>$(i).addEventListener('input',search));
+$('fKey').insertAdjacentHTML('afterend','<div id="suggest"></div>');
+$('fKey').setAttribute('autocomplete','off');
+$('fKey').addEventListener('input',suggest);
+$('suggest').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('fKey').value=b.dataset.n;$('suggest').innerHTML='';search()});
 $('searchButton').addEventListener('click',search);
 const nV=DB.filter(x=>x.src).length;
 $('dbInfo').textContent='ฐานข้อมูลมี '+DB.length+' รายการ (ตรวจราคาที่ร้านแล้ว '+nV+' รายการ ที่เหลือเป็นราคาประมาณ) ยังไม่ครอบคลุมฮาร์ดแวร์ทุกรุ่น ไม่มี DDR2/DDR3 จอภาพ หรืออุปกรณ์ต่อพ่วง โน้ตบุ๊กมีหลายช่วงราคาแต่รุ่นที่ไม่มีป้าย "ตรวจที่ร้าน" เป็นราคาประมาณ ควรเช็กรุ่นย่อยและราคาที่ร้านก่อนซื้อ';
 $('storeLinks').innerHTML='ตรวจราคาที่ร้าน: '+STORES.map(s=>'<a href="'+s[1]+'" target="_blank" rel="noopener">'+s[0]+'</a>').join(' · ');
 brands();search();
+window.PCB_REFRESH=()=>{const b=$('fBrand').value;brands();$('fBrand').value=b;if($('fBrand').selectedIndex<0)$('fBrand').value='all';search()};
 if(typeof window!=='undefined')window.PCB={DB,cands,pickBest,check,decent,recDesktop,recNB,sumP,KEYS,coolAdvice,saveBuild,saveNB,nb:()=>NBPICK,setCur:f=>{CUR.f=f},cur:()=>CUR};
 </script>
 <script>
@@ -707,7 +732,8 @@ if(firebaseConfig&&firebaseConfig.projectId&&!/ใส่/.test(firebaseConfig.pr
   (async()=>{try{
     let list=null;try{const c=JSON.parse(sessionStorage.getItem('pcb_addons')||'null');if(c&&Date.now()-c.t<600000)list=c.list}catch(e){}
     if(!list){const snap=await getDoc(doc(db,'public','addons'));list=snap.exists()?(snap.data().items||[]):[];try{sessionStorage.setItem('pcb_addons',JSON.stringify({t:Date.now(),list}))}catch(e){}}
-    if(window.PCB_ADDON)window.PCB_ADDON(list);
+    await window.PCB_PRICES;
+    if(window.PCB_ADDON){window.PCB_ADDON(list);if(window.PCB_REFRESH)window.PCB_REFRESH()}
   }catch(e){}})();
   window.PCB_SEND=r=>{const d={did:String(DID).slice(0,40),dev:String(DEVSTR||'').slice(0,100),
     rid:String(r.rid),name:String(r.name).slice(0,60),

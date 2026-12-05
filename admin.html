@@ -594,7 +594,7 @@ $('notifBtn').addEventListener('click',async()=>{
   if(!('Notification' in window)){toast('⚠️','เบราว์เซอร์นี้ไม่รองรับการแจ้งเตือน');return}
   const p=await Notification.requestPermission();toast(p==='granted'?'✅':'⚠️',p==='granted'?'เปิดแจ้งเตือนบนเบราว์เซอร์แล้ว':'ยังไม่ได้อนุญาตการแจ้งเตือน')});
 $('testBtn').addEventListener('click',()=>{unlockAudio();chime();buzz();setTimeout(()=>speak('ทดสอบเสียง มีลูกค้าจัดสเปกเสร็จ'),1900);
-  pickVoice();toast('🔊',THV?'ทดสอบเสียงแล้ว (พบเสียงภาษาไทย: '+THV.name+')':'ทดสอบเสียงแล้ว แต่ไม่พบเสียงพูดภาษาไทยในเครื่อง ถ้าไม่มีเสียงอ่าน ดูวิธีติดตั้งเสียงไทยที่ผมแนะนำ')});
+  pickVoice();toast('🔊',THV?'ทดสอบเสียงแล้ว (พบเสียงภาษาไทย: '+THV.name+')':'ทดสอบเสียงแล้ว แต่ไม่พบเสียงพูดภาษาไทยในเครื่อง ถ้าไม่มีเสียงอ่าน ให้ติดตั้งเสียงภาษาไทยในการตั้งค่าเครื่อง')});
 $('themeButton').addEventListener('click',()=>document.body.classList.toggle('light'));
 
 if(!firebaseConfig||!firebaseConfig.projectId||/ใส่/.test(firebaseConfig.projectId)){
@@ -633,7 +633,7 @@ onAuthStateChanged(auth,u=>{
   });
   unsubP=onSnapshot(collection(db,'products'),s=>{
     const list=s.docs.map(d=>Object.assign({id:d.id},d.data()));PM.setList(list);
-    if(dirty){clearTimeout(aggTimer);aggTimer=setTimeout(()=>{dirty=false;setDoc(doc(db,'public','addons'),{items:list.map(strip),updated:serverTimestamp()}).catch(()=>{})},1200)}
+    if(dirty){clearTimeout(aggTimer);aggTimer=setTimeout(()=>{dirty=false;setDoc(doc(db,'public','addons'),{items:list.map(strip),updated:serverTimestamp()}).catch(()=>{dirty=true;toast('⚠️','ส่งข้อมูลไปหน้าลูกค้าไม่สำเร็จ ลูกค้ายังเห็นข้อมูลเดิม กรุณาตรวจอินเทอร์เน็ตแล้วบันทึกอีกครั้ง')})},1200)}
   },()=>{});
   unsubB=onSnapshot(collection(db,'blocked'),s=>{BLK=new Map(s.docs.map(d=>[d.id,d.data()]));render()},()=>{});
   const q=query(collection(db,'builds'),orderBy('ts','desc'),limit(300));
