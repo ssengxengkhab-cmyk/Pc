@@ -177,6 +177,7 @@ code{background:var(--panel2);padding:1px 6px;border-radius:6px}
 </div>
 
 <div id="pmEdit" class="hidden">
+ <div class="pmrow"><label for="pmFind">พิมพ์ค้นหาสินค้า</label><input id="pmFind" type="text" autocomplete="off" placeholder="เช่น 5600 หรือ rtx4060"></div>
  <div class="pmrow"><label for="pmItem">เลือกสินค้าเดิมในระบบ</label><select id="pmItem"></select></div>
  <div class="pmrow"><label for="pmNewPrice">ราคาใหม่ (บาท)</label><input id="pmNewPrice" type="number" inputmode="numeric"></div>
  <div class="pmrow"><label for="pmEShop">ตรวจที่ร้าน <span class="muted">(ไม่บังคับ)</span></label><input id="pmEShop" type="text" maxlength="30" placeholder="เช่น JIB"></div>
@@ -369,9 +370,16 @@ window.PM=(function(){
   function fillBuiltin(){
     const g={};BUILTIN.forEach(x=>{(g[x[0]]=g[x[0]]||[]).push(x)});
     $('pmItem').innerHTML=Object.keys(PM_CATS).filter(c=>g[c]).map(c=>'<optgroup label="'+pmEsc(PM_CATS[c])+'">'+g[c].map(x=>'<option value="'+pmEsc(x[1])+'">'+pmEsc(x[1])+' — '+x[2].toLocaleString('th-TH')+' บาท</option>').join('')+'</optgroup>').join('');
+    const full=$('pmItem').innerHTML,norm=t=>t.toLowerCase().replace(/[\s\-_/()]+/g,'');
+    $('pmFind').oninput=()=>{const words=$('pmFind').value.trim().split(/\s+/).map(norm).filter(Boolean),sel=$('pmItem');sel.innerHTML=full;
+      sel.querySelectorAll('option').forEach(o=>{if(!words.every(w=>norm(o.value).includes(w)))o.remove()});
+      sel.querySelectorAll('optgroup').forEach(g=>{if(!g.children.length)g.remove()});
+      if(!sel.options.length)sel.innerHTML='<option value="">ไม่พบสินค้า</option>';else sel.selectedIndex=0};
+    $('pmFind').oninput();
   }
   async function saveEdit(){
     const name=$('pmItem').value,hide=$('pmHide').checked,price=$('pmNewPrice').value;
+    if(!name){msg('pmMsg2','ยังไม่ได้เลือกสินค้า',true);return}
     const o={type:'edit',name};
     if(hide)o.hide=true;
     else{const n=Number(price);if(!(n>=300&&n<=500000)){msg('pmMsg2','ใส่ราคาใหม่เป็นตัวเลข 300 ถึง 500000 หรือติ๊ก "ซ่อนสินค้านี้"',true);return}o.price=n;
