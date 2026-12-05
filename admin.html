@@ -477,6 +477,15 @@ window.PM=(function(){
     });
     return{rows:out};
   }
+  /* แปลงข้อความแบบ "- RTX 5060 (8GB) : 15,500 - 19,200 บาท" เป็น ชื่อในระบบ<TAB>ราคาเริ่มต้น */
+  function fromFreeText(text){
+    const norm=t=>String(t).toLowerCase().replace(/geforce|radeon|\d+\s*gb|[\s\-]+/g,''),all=[...names()];
+    return String(text).split(/\r?\n/).map(line=>{
+      const m=line.match(/^[\s\-•*]*([^\t:(]+?)\s*(?:\(([^)]*)\))?\s*:\s*([\d,]+)/);
+      if(!m)return line;
+      const mem=((m[2]||'')+' '+m[1]).match(/\d+\s*GB/gi),price=m[3].replace(/,/g,'');
+      const hit=all.filter(n=>norm(n)===norm(m[1])&&(!mem||mem.some(g=>new RegExp('(^|\\D)'+parseInt(g,10)+'\\s*GB','i').test(n))));
+      return (hit.length?hit:[m[1]]).map(n=>n+'\t'+price).join('\n')}).join('\n')}
   function hideFromText(text){
     const seen=names(),dup=new Set(),out=[];
     String(text).split(/\r?\n/).map(x=>x.trim()).filter(Boolean).forEach((name,i)=>{
@@ -514,7 +523,7 @@ window.PM=(function(){
      +'<div class="pmrow"><label for="pmTplCat">แม่แบบหัวคอลัมน์และตัวอย่าง</label><div class="actions"><select id="pmTplCat"><option value="all">ทุกหมวดรวมกัน</option>'+Object.keys(PM_F).map(c=>'<option value="'+c+'">'+PM_CATS[c]+'</option>').join('')+'</select><button id="pmTplBtn">ใส่แม่แบบในช่องเพิ่มสินค้า</button></div></div>'
      +'<details><summary>ความหมายของแต่ละคอลัมน์</summary><div id="pmLegend" class="muted" style="font-size:.88rem"></div><p class="muted" style="font-size:.85rem">คอลัมน์ทั่วไป: <code>cat</code> หมวด · <code>name</code> ชื่อ · <code>price</code> ราคา · <code>pu</code> เหมาะกับงาน (เช่น wpn หรือ เกม|ทำงาน ใช้กับโน้ตบุ๊กเป็นหลัก) · <code>shop</code> ร้าน · <code>url</code> ลิงก์หน้าสินค้า · ค่าที่เป็นรายการ (เช่น ATX|mATX) คั่นด้วย | หรือ , · ระบบรับเฉพาะสินค้ามือหนึ่ง</p></details>'
      +bulkBlock('pmBulkAdd','➕ เพิ่มสินค้าใหม่หลายรายการ','ใช้แม่แบบด้านบนเป็นตัวอย่าง ถ้าวางหลายหมวดในครั้งเดียวให้ใช้หัวคอลัมน์ของ "ทุกหมวดรวมกัน" และเว้นช่องที่ไม่เกี่ยวว่างไว้','cat\tname\tprice\t...')
-     +bulkBlock('pmBulkPrice','✏️ แก้ราคาหลายรายการ','บรรทัดละ 1 สินค้า เรียงเป็นคอลัมน์: ชื่อสินค้า (ต้องตรงกับในระบบ) · ราคา · ชื่อร้าน (ไม่บังคับ) · ลิงก์ https:// (ไม่บังคับ) คัดลอกจากชีตมาวางได้','AMD Ryzen 5 5600\t4890\tJIB\thttps://...')
+     +bulkBlock('pmBulkPrice','✏️ แก้ราคาหลายรายการ','วางข้อความแบบ "RTX 5060 (8GB) : 15,500 - 19,200 บาท" ได้เลย (ถ้าเป็นช่วงราคา ใช้ราคาเริ่มต้น) หรือบรรทัดละ 1 สินค้า เรียงเป็นคอลัมน์: ชื่อสินค้า (ต้องตรงกับในระบบ) · ราคา · ชื่อร้าน (ไม่บังคับ) · ลิงก์ https:// (ไม่บังคับ) คัดลอกจากชีตมาวางได้','AMD Ryzen 5 5600\t4890\tJIB\thttps://...')
      +bulkBlock('pmBulkHide','🙈 ซ่อนหลายรายการ','บรรทัดละ 1 ชื่อสินค้า (ต้องตรงกับในระบบ)','GeForce RTX 4060 8GB');
     $('pmLegend').innerHTML=legend('all');
     $('pmTplBtn').addEventListener('click',()=>{const c=$('pmTplCat').value;$('pmBulkAdd').value=tplText(c);$('pmLegend').innerHTML=legend(c)});
@@ -523,7 +532,7 @@ window.PM=(function(){
       const chk=e.target.closest('[data-pm-bulkcheck]'),clr=e.target.closest('[data-pm-bulkclear]'),sv=e.target.closest('[data-pm-bulksave]');
       if(chk){const k=chk.dataset.pmBulkcheck,v=$(k).value;
         if(!v.trim()){renderPreview(k,{error:'ยังไม่ได้วางข้อมูล',rows:[]});return}
-        renderPreview(k,k==='pmBulkAdd'?productsFromTable(v):k==='pmBulkPrice'?pricesFromText(v):hideFromText(v))}
+        renderPreview(k,k==='pmBulkAdd'?productsFromTable(v):k==='pmBulkPrice'?pricesFromText(fromFreeText(v)):hideFromText(v))}
       if(clr){const k=clr.dataset.pmBulkclear;$(k).value='';$(k+'Prev').innerHTML='';BULK[k]=null}
       if(sv){const k=sv.dataset.pmBulksave,res=BULK[k];if(!res)return;
         const list=res.rows.filter(r=>r.ok&&r.doc).map(r=>r.doc);if(!list.length)return;
